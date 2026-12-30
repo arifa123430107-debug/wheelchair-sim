@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dokumentasi Smart Wheelchair V5.1, simulasi kursi roda cerdas berbasis ROS 2 Lyrical.">
+<title>Smart Wheelchair · Dokumentasi ROS 2</title>
+<style>
+:root{--ink:#152b3e;--muted:#516577;--accent:#086d77;--dark:#102d40;--surface:#fff;--line:#dce6ed;--wash:#f5f8fa;--soft:#e5f4f2;--mono:"Cascadia Code","Consolas",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);background:#f7f9fb;font:15px/1.75 "Segoe UI",Arial,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #16a7a9;outline-offset:3px}h1,h2,h3,h4{line-height:1.25;margin:0;color:var(--ink)}p{margin:0 0 1rem}ul,ol{margin-top:.55rem;padding-left:1.4rem}li+li{margin-top:.35rem}code,kbd{font-family:var(--mono)}:not(pre)>code,kbd{font-size:.87em;padding:.15em .36em;background:#e9f1f6;border-radius:4px;overflow-wrap:anywhere;color:#164b62}kbd{border:1px solid #d0dce3;font-weight:600;white-space:nowrap}
+.topbar{position:sticky;z-index:10;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:10px 28px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;color:var(--ink);line-height:1.2}.mark{width:35px;height:35px;border-radius:10px;background:#0d6570;position:relative;flex:none;display:grid;place-items:center;color:#fff;font-size:21px;font-weight:700}.brand small{display:block;color:#6c7c87;font-size:11px;font-weight:500;margin-top:3px}.top-actions{display:flex;align-items:center;gap:12px}.github{font-size:13px;font-weight:650;color:#3a5265;white-space:nowrap;border:1px solid #d9e3e9;padding:7px 13px;border-radius:7px}.menu-btn{display:none}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:28px 15px 24px 22px;background:#fbfcfd}.nav-heading{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#667985;font-weight:750;padding:0 10px;margin:20px 0 6px}.nav-heading:first-child{margin-top:0}.nav-link{display:block;padding:8px 10px;margin:2px 0;border-radius:6px;line-height:1.3;font-size:13px;font-weight:550;color:#405769;transition:background .15s}.nav-link:hover{background:#eef4f6;text-decoration:none}.nav-link.active{background:#dbefed;color:#12676c;font-weight:750}.search{display:flex;align-items:center;border:1px solid #d6e0e8;background:#fff;border-radius:7px;padding:6px 9px;margin-bottom:20px;gap:8px}.search span{font-size:18px;color:#738795;line-height:1}.search input{min-width:0;width:100%;border:0;outline:0;padding:1px 0;background:transparent;color:var(--ink);font-size:13px}.search:focus-within{outline:2px solid #86c6c7}.search input:focus-visible{outline:none}.search-note{display:none;font-size:12px;color:var(--muted);padding:6px 10px}.sidebar-note{font-size:12px;color:#667985;margin:24px 10px 0;border-top:1px solid var(--line);padding-top:15px;line-height:1.5}
+main{min-width:0;padding:29px 44px 70px}.content{max-width:1060px;margin:0 auto}.hero{overflow:hidden;position:relative;border-radius:17px;background:linear-gradient(135deg,#0c2c40 0%,#105363 100%);color:#f7fcff;padding:42px 40px 34px;display:grid;gap:24px;grid-template-columns:minmax(0,1.25fr) minmax(230px,.8fr);align-items:center}.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(to left,#000,transparent)}.hero>*{z-index:1;position:relative}.eyebrow{font-size:12px;color:#a8deda;letter-spacing:.11em;font-weight:700;text-transform:uppercase;margin-bottom:10px}.hero h1{font-size:clamp(33px,4vw,50px);letter-spacing:-.035em;color:white;margin-bottom:14px}.hero h1 span{font-weight:350;color:#a4dad5}.hero p{font-size:15px;color:#d5e9ed;line-height:1.75;max-width:570px}.hero-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.btn{border:0;padding:10px 15px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;line-height:1.4}.btn:hover{text-decoration:none;filter:brightness(1.06)}.btn-primary{background:#d5f3ef;color:#0b4954}.btn-secondary{color:#ecf8fa;border:1px solid #7ba7ae;background:#ffffff0b}.flow-mini{border:1px solid #66949f;border-radius:13px;padding:18px;background:#102f3f70;display:grid;gap:8px}.flow-mini .flowbox{padding:10px 12px;border:1px solid #5c929b;background:#214c57;color:#f1fbfb;border-radius:7px;font-size:13px;font-weight:650}.flow-mini .flowbox small{display:block;color:#b9dcdf;font-size:11px;font-weight:500}.flow-mini .join{font-family:var(--mono);font-size:11px;color:#a7e9da;margin-left:8px;display:flex;align-items:center;gap:8px}.join:before{content:"↓";font:20px/1 "Segoe UI",sans-serif;color:#b1e3d8}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 30px}.stat{background:var(--surface);padding:14px 16px;border:1px solid var(--line);border-radius:10px}.stat b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.03em;color:#126c76}.stat span{font-size:12px;color:#5d6e7b;font-weight:600}
+section{margin:0 0 45px;scroll-margin-top:90px}section>h2{font-size:28px;font-weight:750;letter-spacing:-.025em;margin-bottom:8px}section>.lead{color:var(--muted);margin-bottom:18px;max-width:780px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:12px 0}.panel h3{font-size:19px;margin-bottom:10px}.panel h4{font-size:16px;margin-bottom:8px}.panel p:last-child,.panel ul:last-child{margin-bottom:0}.grid2,.grid3{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);background:#fff;padding:19px;border-radius:11px;min-width:0}.card h3{font-size:17px;margin-bottom:7px}.card p{color:var(--muted);font-size:14px;margin:0;line-height:1.65}.card .feature{display:block;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--soft);color:#0a6975;margin-bottom:12px;font-size:14px;font-weight:750}.group-card{display:flex;align-items:flex-start;gap:13px}.avatar{width:44px;height:44px;border-radius:9px;background:var(--soft);color:#0c6b77;display:grid;place-items:center;font-weight:750;flex:none}.editable{color:#715514;background:#fff6da;border-radius:4px;padding:2px 5px}
+.callout{display:flex;gap:10px;align-items:flex-start;padding:14px 17px;border:1px solid #a7d6d3;border-left:4px solid #208892;border-radius:8px;background:#eaf6f5;color:#235361;margin:14px 0;font-size:14px}.callout strong{color:#155662}.callout.warn{background:#fff8e9;border-color:#ecd4a1;border-left-color:#c28a2b;color:#73531b}.callout.warn strong{color:#73531b}.callout p{margin:0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55;table-layout:auto}th{background:#eaf2f5;color:#234557;text-align:left;font-weight:750}th,td{padding:12px 15px;vertical-align:top;overflow-wrap:anywhere}tr+tr td,tbody tr:first-child td{border-top:1px solid #e6edf2}tbody tr:nth-child(even){background:#f9fbfc}td:first-child{font-weight:600}.topic-table td:first-child{min-width:155px}.topic-table td:nth-child(2){min-width:170px}.status{font-size:11px;border-radius:99px;padding:4px 8px;white-space:nowrap;font-weight:700;display:inline-block;background:#e3f3eb;color:#16643e}.status.partial{background:#fff2d9;color:#79540f}.status.expect{background:#eaf1fa;color:#405f86}
+.flow{display:grid;grid-template-columns:1fr 28px 1.05fr 28px 1.05fr 28px 1fr;align-items:stretch;gap:3px;padding:20px}.flow-node{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;border:1px solid #bfd5dd;background:#f1f8f9;border-radius:9px;padding:13px 11px;font-size:13px;line-height:1.4}.flow-node b{font-size:14px;color:#0b6470;overflow-wrap:anywhere}.flow-node small{font-size:11px;color:#526a76}.flow-node code{font-size:11px;line-height:1.45;background:#e1eff1}.flow-arrow{display:grid;place-items:center;color:#24838a;font-size:23px}.outputs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;align-items:center}.outputs code{font-size:12px;line-height:1.6}.outputs .out-label{font-size:13px;color:#486174;font-weight:650;margin-right:4px}.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.spec div{border:1px solid var(--line);border-radius:8px;padding:12px;background:white;font-size:12px;color:var(--muted)}.spec b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+.steps{counter-reset:step;display:grid;gap:12px;margin:18px 0}.step{background:#fff;border:1px solid var(--line);border-radius:11px;padding:20px 20px 20px 64px;position:relative;min-width:0}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:18px;top:20px;width:32px;height:32px;display:grid;place-items:center;background:#dceeed;color:#086877;border-radius:7px;font-size:12px;font-weight:800}.step h3{font-size:18px;margin:0 0 8px}.step p{font-size:14px}.step p:last-child{margin-bottom:0}.codeblock{position:relative;margin:12px 0 15px;background:#142a3c;color:#d8ebed;border:1px solid #324a58;border-radius:9px;overflow:hidden}.codebar{display:flex;justify-content:space-between;align-items:center;background:#1b3448;border-bottom:1px solid #42596b;padding:6px 10px;font-size:11px;color:#aec6d1;gap:10px}.copy{color:#d6eee9;background:#224956;border:1px solid #527e83;border-radius:5px;font-size:11px;font-weight:650;padding:4px 9px;line-height:1.2}.copy:hover{background:#326272}pre{margin:0;padding:14px 16px;overflow:auto;line-height:1.65;font-size:12.5px;font-family:var(--mono);tab-size:4}pre code{font:inherit;color:inherit}
+.timeline{border-left:2px solid #b9d9db;margin:15px 0 4px 11px;padding:0 0 0 22px;display:grid;gap:13px}.milestone{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 16px}.milestone:before{content:"";position:absolute;top:16px;left:-30px;width:12px;height:12px;border-radius:50%;background:#1b8a92;border:3px solid #dcefee}.milestone b{color:#0b6770}.milestone p{margin:4px 0 0;color:var(--muted);font-size:14px}.milestone:last-child{border-color:#95c7c8;background:#f0f9f8}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shot{margin:0;overflow:hidden;border-radius:11px;border:1px solid var(--line);background:#fff}.shot.full{grid-column:1/-1}.shot img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;background:#edf1f3}.shot [hidden]{display:none!important}.shot figcaption{padding:13px 16px;border-top:1px solid var(--line);line-height:1.55}.shot figcaption b{display:block;color:#234151;font-size:14px}.shot figcaption span{color:var(--muted);font-size:12px}.missing{min-height:155px;display:grid;place-items:center;text-align:center;padding:18px;background:repeating-linear-gradient(135deg,#f4f7f9,#f4f7f9 10px,#f9fbfc 10px,#f9fbfc 20px);font-size:13px;color:#677c88}.missing code{display:inline-block;margin-top:8px}
+details{border:1px solid var(--line);background:#fff;border-radius:9px;margin:10px 0}summary{padding:14px 18px;cursor:pointer;color:#234557;font-weight:700;line-height:1.4}details[open] summary{border-bottom:1px solid var(--line);background:#f1f7f8;border-radius:9px 9px 0 0}.detail-body{padding:15px 18px;font-size:14px}.detail-body p:last-child{margin-bottom:0}.references li{margin:8px 0;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:23px 0 0;color:#687c87;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.footer a{font-weight:600}
+@media(max-width:1120px){main{padding:24px}.layout{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding-left:12px}.hero{padding:32px 27px}.flow{padding:13px;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr}.flow-node{padding:11px 8px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.layout{display:block}.sidebar{position:fixed;display:none;z-index:9;left:0;top:66px;bottom:0;height:auto;width:min(300px,90vw);box-shadow:10px 0 25px #102d4022}.sidebar.open{display:block}.topbar{padding:10px 16px}.menu-btn{display:block;background:#f0f6f7;border:1px solid #cddce1;color:var(--ink);border-radius:7px;padding:6px 9px;font-size:13px}.top-actions{gap:7px}.github{padding:6px 9px}.hero{grid-template-columns:1fr}.flow-mini{grid-template-columns:1fr;max-width:450px}.flow{grid-template-columns:1fr;gap:7px}.flow .flow-arrow{rotate:90deg;height:20px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:16px 12px 40px}.hero{padding:27px 20px;gap:13px;border-radius:12px}.hero h1{font-size:36px}.hero p{font-size:14px}.topbar{padding:9px 12px;gap:5px}.brand small{font-size:10px}.brand{font-size:13px;gap:6px}.mark{width:30px;height:30px;font-size:18px}.top-actions{gap:5px}.github{font-size:11px}.menu-btn{font-size:11px}.grid2,.grid3,.gallery{grid-template-columns:1fr}.stat{padding:12px}.stat b{font-size:22px}section>h2{font-size:25px}.panel{padding:16px}.step{padding:17px 12px 16px 49px}.step:before{left:11px;top:17px;width:28px;height:28px}.step h3{font-size:17px}.flow{grid-template-columns:1fr;gap:8px}.flow .flow-arrow{display:grid!important;rotate:90deg;height:20px}.flow>*{grid-column:auto!important}.flow{padding:14px}.spec{grid-template-columns:1fr 1fr}th,td{padding:10px}.footer{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#beranda"><span class="mark" aria-hidden="true">W+</span><span>Smart Wheelchair<small>Dokumentasi proyek ROS 2</small></span></a>
+  <div class="top-actions"><button id="menu" class="menu-btn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button><a class="github" href="https://github.com/arifa123430107-debug/wheelchair-sim">GitHub ↗</a></div>
+</header>
+<div class="layout">
+<aside id="sidebar" class="sidebar">
+  <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Cari bagian dokumentasi" placeholder="Cari bagian…"></div><p id="search-empty" class="search-note">Tidak ada bagian yang cocok.</p>
+  <nav aria-label="Navigasi dokumentasi">
+    <div class="nav-heading">Proyek</div>
+    <a class="nav-link active" href="#beranda">Beranda</a>
+    <a class="nav-link" href="#pendahuluan">Pendahuluan</a>
+    <a class="nav-link" href="#tim">Profil tim</a>
+    <a class="nav-link" href="#fitur">Fitur sistem</a>
+    <a class="nav-link" href="#arsitektur">Arsitektur &amp; algoritma</a>
+    <div class="nav-heading">Panduan</div>
+    <a class="nav-link" href="#instalasi">Instalasi ROS 2</a>
+    <a class="nav-link" href="#package">Persiapan package</a>
+    <a class="nav-link" href="#pengembangan">Tahap pengembangan</a>
+    <a class="nav-link" href="#penggunaan">Cara menjalankan</a>
+    <a class="nav-link" href="#kontrol">Panduan kontrol</a>
+    <div class="nav-heading">Evaluasi</div>
+    <a class="nav-link" href="#pengujian">Hasil pengujian</a>
+    <a class="nav-link" href="#troubleshooting">Kendala &amp; solusi</a>
+    <a class="nav-link" href="#evaluasi">Analisis &amp; keterbatasan</a>
+    <a class="nav-link" href="#sumber">Kode &amp; referensi</a>
+  </nav>
+  <p class="sidebar-note">V5.1 · 30 Desember 2026<br>Prototipe simulasi virtual untuk pembelajaran.</p>
+</aside>
+<main><div class="content">
+<section id="beranda" aria-label="Beranda" style="margin-bottom:0">
+  <div class="hero">
+    <div><div class="eyebrow">ROS 2 Lyrical · Python · V5.1</div>
+      <h1>Smart<br>Wheelchair <span>Sim</span></h1>
+      <p>Simulasi kursi roda cerdas berbasis ROS 2 dengan kontrol keyboard dan gamepad, sensor virtual, serta pengereman otomatis di lingkungan kampus 2D.</p>
+      <div class="hero-links"><a class="btn btn-primary" href="#instalasi">Mulai instalasi ↓</a><a class="btn btn-secondary" href="#pengujian">Lihat pengujian</a></div>
+    </div>
+    <div class="flow-mini" aria-label="Alur singkat sistem">
+      <div class="flowbox">Keyboard / gamepad<small>Input pengguna</small></div>
+      <div class="join">Input analog dan tombol</div>
+      <div class="flowbox">ROS 2 Controller<small>Publisher</small></div>
+      <div class="join">/cmd_vel · /speed_level</div>
+      <div class="flowbox">Smart Campus Simulator<small>Tampilan, sensor dan alarm</small></div>
+    </div>
+  </div>
+  <div class="stats"><div class="stat"><b>2</b><span>Node utama</span></div><div class="stat"><b>7</b><span>Topic proyek</span></div><div class="stat"><b>360°</b><span>LiDAR virtual</span></div><div class="stat"><b>6</b><span>Pejalan kaki virtual</span></div></div>
+</section>
+<section id="pendahuluan">
+  <h2>Pendahuluan</h2><p class="lead">Teknologi asistif dapat mendukung mobilitas pengguna melalui antarmuka kontrol yang mudah digunakan dan pemantauan lingkungan.</p>
+  <div class="panel"><h3>Latar belakang dan tujuan</h3><p>Di ruang publik seperti kampus, pengguna kursi roda berhadapan dengan koridor, furnitur, pintu, kendaraan dan orang yang bergerak. Proyek ini memodelkan lingkungan tersebut agar mekanisme kontrol serta deteksi rintangan dapat dipelajari secara virtual.</p><p>Tujuannya adalah menerapkan komunikasi publisher–subscriber pada ROS 2, memetakan input keyboard dan gamepad ke perintah gerak, membuat sensor LiDAR dan ultrasonik virtual, serta menguji respons sistem terhadap rintangan. Pengguna dapat melihat posisi, orientasi, kecepatan, jarak sensor dan kondisi peringatan pada dashboard.</p><div class="callout"><p><strong>Ruang lingkup:</strong> seluruh gerak, sensor dan pengereman terjadi dalam simulasi. Proyek ini tidak mengontrol motor kursi roda nyata dan belum divalidasi sebagai perangkat medis.</p></div></div>
+</section>
+<section id="tim">
+  <h2>Profil tim</h2><p class="lead">Identitas dan pembagian kontribusi anggota proyek.</p>
+  <!-- EDIT DI SINI: ganti teks dalam tanda kurung siku. Tambah/hapus kartu anggota sesuai kebutuhan. -->
+  <div class="panel"><dl style="display:grid;grid-template-columns:minmax(100px,160px) 1fr;gap:6px 12px;margin:0">
+    <dt style="font-weight:700">Mata kuliah</dt><dd style="margin:0"><span class="editable">[Nama mata kuliah]</span></dd>
+    <dt style="font-weight:700">Program studi</dt><dd style="margin:0"><span class="editable">[Program studi]</span></dd>
+    <dt style="font-weight:700">Universitas</dt><dd style="margin:0"><span class="editable">[Universitas]</span></dd>
+  </dl></div>
+  <div class="grid2"><div class="card group-card"><div><h3><span class="editable">[Nama anggota 1]</span></h3><p>[Kontribusi anggota 1]</p></div></div><div class="card group-card"><div><h3><span class="editable">[Nama anggota 2]</span></h3><p>[Kontribusi anggota 2]</p></div></div></div>
+</section>
+<section id="fitur">
+  <h2>Fitur sistem</h2><p class="lead">Komponen utama yang diimplementasikan pada versi V5.1.</p>
+  <div class="grid3">
+    <div class="card"><h3>Kontrol analog</h3><p>WASD, gamepad XInput dan SDL opsional. Radial deadzone, gerak proporsional, akselerasi dan deselerasi.</p></div>
+    <div class="card"><h3>Smart Campus</h3><p>Denah kelas, perpustakaan, lift virtual, koridor, lobby, taman, parkiran serta furnitur yang menjadi rintangan.</p></div>
+    <div class="card"><h3>LiDAR 360°</h3><p>360 sinar virtual berjarak sudut 1°, model perpotongan sinar–persegi panjang dan publikasi LaserScan.</p></div>
+    <div class="card"><h3>Empat sensor ultrasonik</h3><p>Pembacaan jarak ideal depan, belakang, kiri dan kanan, masing-masing dengan area pengamatan berbentuk kerucut.</p></div>
+    <div class="card"><h3>Peringatan &amp; pengereman</h3><p>Indikator kedekatan objek, collision guard, auto brake virtual dan sinyal audio yang berbeda untuk peringatan dan pengereman.</p></div>
+    <div class="card"><h3>Pejalan kaki aktif</h3><p>Enam orang dengan rute, kecepatan dan waktu tunggu berbeda. Dapat menghindar atau berbalik saat jalur terhalang.</p></div>
+    <div class="card"><h3>Pengali kursi roda</h3><p>Pilihan 1×, 2×, 3× dan 5× hanya mempercepat gerakan kursi roda; laju pejalan kaki mengikuti waktu nyata.</p></div>
+    <div class="card"><h3>Dashboard interaktif</h3><p>Menampilkan level kecepatan, jarak terdekat dan status. Tersedia reset posisi, buka–tutup lift, toggle sensor serta tes suara.</p></div>
+    <div class="card"><h3>Komunikasi ROS 2</h3><p>Dua node utama terhubung melalui topic perintah gerak dan metadata level; simulator mempublikasikan data sensor virtual.</p></div>
+  </div>
+</section>
+<section id="arsitektur">
+  <h2>Arsitektur dan algoritma</h2><p class="lead">Aliran data dimulai dari perangkat input, diteruskan oleh controller ke simulator, kemudian divisualisasikan dan dipublikasikan sebagai informasi sensor.</p>
+  <div class="panel flow" role="img" aria-label="Arsitektur: input keyboard atau gamepad menuju publisher wheelchair_controller, melalui cmd_vel dan speed_level ke subscriber wheelchair_simulator, lalu output GUI dan data sensor.">
+    <div class="flow-node"><b>Input device</b><small>Keyboard / gamepad</small></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-node"><b>Publisher</b><code>wheelchair_controller</code></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-node"><b>Topic ROS 2</b><code>/cmd_vel</code><code>/speed_level</code></div><div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-node"><b>Simulator</b><code>wheelchair_simulator</code><small>GUI dan alarm</small></div>
+  </div>
+  <div class="outputs"><span class="out-label">Publikasi sensor simulator:</span><code>/scan</code><code>/ultrasonic/front</code><code>/ultrasonic/rear</code><code>/ultrasonic/left</code><code>/ultrasonic/right</code></div>
+  <h3 style="margin-top:22px">Topik komunikasi</h3>
+  <div class="table-wrap"><table class="topic-table">
+  <thead><tr><th>Topic</th><th>Tipe message</th><th>Fungsi dan arah</th></tr></thead><tbody>
+  <tr><td><code>/cmd_vel</code></td><td><code>geometry_msgs/msg/Twist</code></td><td>Controller → simulator: kecepatan linear.x dan angular.z.</td></tr>
+  <tr><td><code>/speed_level</code></td><td><code>std_msgs/msg/UInt8</code></td><td>Controller → simulator: level 1–5 untuk dashboard.</td></tr>
+  <tr><td><code>/scan</code></td><td><code>sensor_msgs/msg/LaserScan</code></td><td>Simulator → topic sensor: 360 data jarak LiDAR.</td></tr>
+  <tr><td><code>/ultrasonic/front</code></td><td><code>sensor_msgs/msg/Range</code></td><td>Simulator → topic sensor depan.</td></tr>
+  <tr><td><code>/ultrasonic/rear</code></td><td><code>sensor_msgs/msg/Range</code></td><td>Simulator → topic sensor belakang.</td></tr>
+  <tr><td><code>/ultrasonic/left</code></td><td><code>sensor_msgs/msg/Range</code></td><td>Simulator → topic sensor kiri.</td></tr>
+  <tr><td><code>/ultrasonic/right</code></td><td><code>sensor_msgs/msg/Range</code></td><td>Simulator → topic sensor kanan.</td></tr>
+  </tbody></table></div>
+  <div class="grid2"><div class="panel"><h3>Node controller</h3><p>Fungsi <code>read_inputs()</code> mengambil input, menerapkan deadzone pada analog, memperbarui kecepatan secara bertahap dan membatasi perintah nominal. <code>publish_command()</code> mengirim Twist; <code>publish_level()</code> mengirim level.</p><p>Kecepatan maju dipengaruhi level 1–5. Kecepatan belok tidak ikut diturunkan oleh level maju. Kalibrasi dapat menyesuaikan tombol perangkat.</p></div><div class="panel"><h3>Node simulator</h3><p>Callback subscriber memperbarui perintah terakhir. Model menghitung posisi dalam substep, memeriksa tabrakan, melakukan ray casting, lalu menampilkan hasil dengan Tkinter. Publisher memperbarui sensor pada target 10 Hz.</p><p>Jika pesan kontrol tidak diterima lebih dari 0,5 s, perintah virtual dikosongkan. Reset posisi menahan gerak hingga kontrol netral kembali.</p></div></div>
+  <div class="panel"><h3>Model gerak dan ray casting</h3><p>Posisi diintegrasikan berdasarkan kecepatan linear dan sudut orientasi dengan skala 65 piksel per meter. Proyeksi gerak mengikuti arah heading kursi roda. LiDAR menghitung jarak perpotongan setiap sinar dengan dinding atau rintangan persegi panjang melalui metode interval (<em>slab</em>), memilih perpotongan terdekat, lalu mengonversi jarak ke meter. Nilai di luar jangkauan ditandai tak hingga.</p><p>Ultrasonik disederhanakan menjadi 13 sinar per arah dalam bidang pandang 30°. Collision guard menggunakan jarak geometris dari footprint kursi roda ke rintangan; gerakan yang mendekat melewati margin virtual ditolak. Peringatan menggunakan pembacaan sensor arah maju atau mundur. Sistem tidak memodelkan dinamika pengereman fisik.</p><div class="spec"><div><b>0,6 m/s</b>Kecepatan linear nominal maksimum</div><div><b>0,6 rad/s</b>Kecepatan sudut nominal maksimum</div><div><b>0,02–3,0 m</b>Jangkauan LiDAR ideal</div><div><b>0,02–1,5 m</b>Jangkauan ultrasonik ideal</div><div><b>0,60 m</b>Ambang peringatan virtual</div><div><b>0,14 m</b>Margin geometris brake virtual</div></div><p style="margin-top:12px;font-size:13px;color:var(--muted)">Nilai di atas merupakan parameter dalam kode untuk demonstrasi, bukan rekomendasi spesifikasi perangkat medis atau kursi roda fisik.</p></div>
+</section>
+<section id="instalasi">
+  <h2>Instalasi ROS 2 di Windows</h2><p class="lead">Konfigurasi proyek: Windows 11, ROS 2 Lyrical Luth, Python dan Pixi. Semua contoh menggunakan Command Prompt (CMD).</p>
+  <div class="grid2"><div class="card"><h3>Perangkat keras</h3><ul><li>Laptop/PC Windows 11</li><li>Keyboard</li><li>Gamepad opsional (pengujian Daxa kompatibel Xbox)</li><li>Monitor serta speaker laptop untuk output virtual</li></ul></div><div class="card"><h3>Perangkat lunak</h3><ul><li>ROS 2 Lyrical Luth dan Pixi</li><li>Python, rclpy, Tkinter, colcon</li><li>Git dan editor teks</li><li>RQT Graph; pygame-ce/pygame opsional untuk dukungan SDL</li></ul></div></div>
+  <div class="steps">
+    <div class="step"><h3>Instal Pixi dan unduh ROS 2</h3><p>Ikuti panduan <a href="https://pixi.sh/latest/">instalasi Pixi</a> dan unduh paket biner Windows amd64 untuk Lyrical dari <a href="https://github.com/ros2/ros2/releases">rilis resmi ROS 2</a>. Ekstrak ke jalur pendek, misalnya <code>C:\dev\lyrical</code>. Folder tersebut harus berisi file konfigurasi Pixi serta script setup ROS. Buka kembali CMD setelah Pixi terinstal.</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev\lyrical
+pixi --version
+pixi install</code></pre></div><p>Jika paket rilis menyediakan <code>preinstall_setup_windows.py</code>, jalankan setup pra-instalasi sesuai panduan distribusi sebelum mengaktifkan ROS 2.</p><div class="codeblock"><div class="codebar">CMD · jika script tersedia</div><pre><code>pixi run python preinstall_setup_windows.py</code></pre></div><p>Rujukan instalasi: <a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html">panduan ROS 2 Lyrical</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html">salinan dokumentasi</a>. Langkah dapat berbeda menurut versi paket biner.</p></div>
+    <div class="step"><h3>Aktifkan environment</h3><p>Di folder instalasi, jalankan Pixi. Setelah prompt berubah menjadi <code>(pixi_ros2_lyrical)</code> atau nama environment yang sesuai, lanjutkan aktivasi ROS.</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev\lyrical
+pixi shell</code></pre></div><div class="codeblock"><div class="codebar">CMD · setelah Pixi aktif</div><pre><code>call local_setup.bat
+ros2 --help
+colcon --help
+python -c "import tkinter; print('Tkinter OK')"</code></pre></div><p>Ulangi aktivasi ini pada setiap CMD baru. Jangan menjalankan colcon dari terminal yang belum memuat environment.</p></div>
+    <div class="step"><h3>Uji publisher dan subscriber bawaan</h3><p>Jalankan talker pada satu terminal dan listener pada terminal ROS aktif lain. Listener harus menerima pesan Hello World yang bertambah. Hentikan contoh dengan Ctrl+C sebelum menjalankan proyek.</p><div class="grid2"><div><div class="codeblock"><div class="codebar">Terminal A</div><pre><code>ros2 run demo_nodes_py talker</code></pre></div></div><div><div class="codeblock"><div class="codebar">Terminal B</div><pre><code>ros2 run demo_nodes_py listener</code></pre></div></div></div><p>Pengujian dasar proyek juga mencakup RQT Graph dan Turtlesim untuk mengenali fungsi node serta topic sebelum membangun package sendiri.</p></div>
+  </div>
+</section>
+<section id="package">
+  <h2>Persiapan package ROS 2</h2><p class="lead">Gunakan repository proyek untuk mereproduksi versi final; tidak perlu mengetik ulang seluruh kode.</p>
+  <div class="steps">
+    <div class="step"><h3>Clone repository &amp; siapkan workspace</h3><p>Gunakan Git di CMD. Contoh ini ditujukan untuk instalasi baru; jika folder clone atau workspace sudah berisi proyek, gunakan jalur yang sudah ada dan backup perubahan sebelumnya.</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev
+git clone https://github.com/arifa123430107-debug/wheelchair-sim.git
+if not exist C:\dev\ros2_ws\src mkdir C:\dev\ros2_ws\src
+robocopy "C:\dev\wheelchair-sim\smart_wheelchair" "C:\dev\ros2_ws\src\smart_wheelchair" /E /XD __pycache__ .pytest_cache /XF *.pyc</code></pre></div><p>Robocopy dapat melaporkan kode keluar 1 ketika file berhasil disalin. Yang perlu diperiksa adalah jumlah file gagal dan mismatch. Salin hanya source package, bukan folder build, install, atau log.</p></div>
+    <div class="step"><h3>Memahami bagaimana package dibuat</h3><p>Package awal dibuat sebagai package Python dengan <code>ament_python</code>. Untuk belajar membuat dari awal, contoh perintah berikut dapat dijalankan di workspace kosong. Lewati bila package sudah di-clone.</p><div class="codeblock"><div class="codebar">CMD · environment ROS aktif, workspace kosong</div><pre><code>cd /d C:\dev\ros2_ws\src
+ros2 pkg create smart_wheelchair --build-type ament_python --dependencies rclpy geometry_msgs sensor_msgs std_msgs</code></pre></div><p>File <code>wheelchair_controller.py</code> dan <code>wheelchair_simulator.py</code> ditempatkan di subfolder modul Python. Metadata <code>package.xml</code> memuat dependency ROS; <code>setup.cfg</code> mengatur lokasi executable dan <code>setup.py</code> mendaftarkan kedua console script.</p><div class="codeblock"><div class="codebar">setup.py · bagian entry_points</div><pre><code>entry_points={
+    'console_scripts': [
+        'wheelchair_controller = smart_wheelchair.wheelchair_controller:main',
+        'wheelchair_simulator = smart_wheelchair.wheelchair_simulator:main',
+    ],
+},</code></pre></div><p>Dependency <code>std_msgs</code> tidak perlu didaftarkan sekaligus dengan <code>&lt;depend&gt;</code> dan <code>&lt;exec_depend&gt;</code>; satu deklarasi generik sudah cukup apabila itu yang digunakan di manifest.</p></div>
+    <div class="step"><h3>Periksa struktur folder</h3><div class="codeblock"><div class="codebar">CMD</div><pre><code>tree C:\dev\ros2_ws\src\smart_wheelchair /F /A</code></pre></div><div class="codeblock"><div class="codebar">Struktur package V5.1</div><pre><code>smart_wheelchair/
+|   package.xml
+|   setup.cfg
+|   setup.py
+|   
++---resource/
+|       smart_wheelchair
+|   
++---smart_wheelchair/
+|       __init__.py
+|       py.typed
+|       wheelchair_controller.py
+|       wheelchair_simulator.py
+|   
+\---test/
+        test_copyright.py
+        test_flake8.py
+        test_mypy.py
+        test_pep257.py
+        test_xmllint.py</code></pre></div>
+    <figure class="shot"><a class="image-link" href="images/package-tree.png" hidden><img data-src="images/package-tree.png" alt="Screenshot perintah tree package Smart Wheelchair"></a><div class="missing">Screenshot struktur package belum tersedia.<br><code>images/package-tree.png</code></div><figcaption><b>Struktur folder package</b><span>Screenshot asli keluaran perintah tree diperlukan untuk melengkapi bukti dokumentasi.</span></figcaption></figure></div>
+    <div class="step"><h3>Build dan source overlay</h3><p>Setelah Pixi dan ROS 2 aktif, pindah ke root workspace. Pastikan aplikasi lama tidak sedang berjalan saat rebuild.</p><div class="codeblock"><div class="codebar">CMD · environment ROS aktif</div><pre><code>cd /d C:\dev\ros2_ws
+colcon build --packages-select smart_wheelchair
+call install\local_setup.bat
+ros2 pkg executables smart_wheelchair</code></pre></div><p>Build yang berhasil menampilkan satu package selesai dan dua executable proyek. Lakukan rebuild setiap kali file Python atau metadata package diubah.</p></div>
+  </div>
+</section>
+<section id="pengembangan">
+  <h2>Tahap pengembangan</h2><p class="lead">Riwayat iterasi dari kontrol dasar hingga simulasi kampus dan perbaikan bug. Versi dokumentasi ini menggunakan V5.1.</p>
+  <div class="timeline">
+    <div class="milestone"><b>V1 — Kontrol dan visualisasi dasar</b><p>Keyboard WASD, lima level kecepatan, kombinasi gerak, akselerasi/deselerasi, auto stop perintah, visualisasi Tkinter, obstacle dan deteksi collision.</p></div>
+    <div class="milestone"><b>V2 — Smart Campus dan LiDAR</b><p>Peta kampus lebih rinci, ray casting 360°, topic /scan, reset posisi, pengali simulasi, visual sensor serta auto brake virtual.</p></div>
+    <div class="milestone"><b>V3 — Ultrasonik dan rintangan dinamis</b><p>Empat pembacaan ultrasonik, beberapa pejalan kaki, collision guard serta pengujian interaksi dengan rintangan bergerak.</p></div>
+    <div class="milestone"><b>V4 — Gamepad dan proximity alarm</b><p>Menambahkan backend kontrol Windows, kalibrasi perangkat, peringatan awal objek dekat, indikator brake serta alarm audio.</p></div>
+    <div class="milestone"><b>V5 — Peningkatan respons dan sinkronisasi</b><p>Target polling controller 60 Hz, radial deadzone, topic /speed_level, pengali khusus kursi roda dan enam pejalan kaki dengan waktu gerakan independen.</p></div>
+    <div class="milestone"><b>V5.1 — Perbaikan audio dan mapping</b><p>Pemutaran sinyal WAV lewat audio Windows, tombol Tes suara, prioritas native XInput jika perangkat kompatibel terdeteksi, dan pemetaan ulang tombol level. Pengujian langsung masih memiliki keterbatasan; versi ini dikunci untuk dokumentasi.</p></div>
+  </div>
+</section>
+<section id="penggunaan">
+  <h2>Cara menjalankan node</h2><p class="lead">Gunakan dua terminal utama; terminal tambahan digunakan untuk observasi topic. Aktifkan lingkungan ROS dan workspace di setiap terminal yang baru.</p>
+  <div class="panel"><h3>Aktivasi awal di setiap CMD</h3><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev\lyrical
+pixi shell</code></pre></div><div class="codeblock"><div class="codebar">CMD · setelah Pixi aktif</div><pre><code>call local_setup.bat
+cd /d C:\dev\ros2_ws
+call install\local_setup.bat</code></pre></div></div>
+  <div class="grid2"><div class="panel"><h3>Terminal 1 · Simulator</h3><div class="codeblock"><div class="codebar">CMD</div><pre><code>ros2 run smart_wheelchair wheelchair_simulator</code></pre></div><p>Jendela Smart Campus terbuka. Aktifkan visual LiDAR, ultrasonik, pejalan kaki, dan alarm sesuai kebutuhan.</p></div><div class="panel"><h3>Terminal 2 · Controller</h3><div class="codeblock"><div class="codebar">CMD</div><pre><code>ros2 run smart_wheelchair wheelchair_controller</code></pre></div><p>Mode awal adalah keyboard. Gunakan tombol gerak atau tekan G untuk memilih gamepad. Lepaskan semua tombol dan analog ketika diminta tombol siap.</p></div></div>
+  <div class="panel"><h3>Terminal 3 · Observasi ROS 2</h3><div class="codeblock"><div class="codebar">CMD · jalankan satu per satu</div><pre><code>ros2 node list
+ros2 topic list
+ros2 topic echo /cmd_vel
+ros2 topic echo /speed_level
+ros2 topic echo /scan --once
+ros2 topic hz /scan
+ros2 topic echo /ultrasonic/front --once</code></pre></div><p>Hentikan perintah echo atau hz yang berjalan terus menggunakan Ctrl+C sebelum perintah berikutnya. Gunakan Q untuk menutup controller, atau Ctrl+C pada terminal. Tutup jendela simulator jika pengujian selesai.</p></div>
+</section>
+<section id="kontrol">
+  <h2>Panduan kontrol dan dashboard</h2>
+  <div class="grid2">
+    <div class="panel"><h3>Keyboard</h3><div class="table-wrap"><table><thead><tr><th>Tombol</th><th>Fungsi</th></tr></thead><tbody><tr><td><kbd>W</kbd> <kbd>S</kbd></td><td>Maju / mundur</td></tr><tr><td><kbd>A</kbd> <kbd>D</kbd></td><td>Belok kiri / kanan</td></tr><tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td>Level kecepatan nominal</td></tr><tr><td><kbd>X</kbd></td><td>Stop virtual</td></tr><tr><td><kbd>G</kbd> / <kbd>K</kbd></td><td>Gamepad / keyboard</td></tr><tr><td><kbd>N</kbd></td><td>Perangkat gamepad berikutnya</td></tr><tr><td><kbd>C</kbd> / <kbd>B</kbd></td><td>Kalibrasi penuh / tombol level saja</td></tr><tr><td><kbd>Q</kbd></td><td>Keluar controller</td></tr></tbody></table></div></div>
+    <div class="panel"><h3>Gamepad</h3><p>Hubungkan gamepad ke Windows. Pada CMD, jalankan <code>joy.cpl</code> untuk memeriksa apakah perangkat merespons. Setelah node aktif, tekan G dan lepaskan analog serta tombol sampai siap.</p><ul><li>Analog kiri: maju, mundur, dan belok.</li><li>LB/RB: turun/naik level pada mapping Xbox.</li><li>B pada gamepad (mapping Xbox): stop virtual.</li><li>B pada <strong>keyboard</strong>: remap tombol kecepatan. Ikuti prompt terminal, tekan tombol turun, lepaskan, lalu tekan tombol naik.</li><li>C pada keyboard: kalibrasi penuh untuk analog atau tombol yang berbeda.</li></ul><p>Gamepad lain dapat memiliki pemetaan berbeda. Dukungan lintas perangkat bergantung pada native XInput atau backend SDL opsional, bukan jaminan kompatibilitas semua model.</p></div>
+  </div>
+  <div class="panel"><h3>Bedakan level dan pengali</h3><p>Indikator <code>L1/5</code> hingga <code>L5/5</code> menampilkan data level yang dipublikasikan controller. Pilihan 1×, 2×, 3×, dan 5× pada simulator adalah pengali visual gerak kursi roda. Pengali tidak menaikkan batas linear nominal controller dan tidak mempercepat pejalan kaki.</p><div class="callout"><p><strong>Tes suara:</strong> centang Alarm suara, berhenti di lokasi yang tidak memicu peringatan, kemudian tekan Tes suara. Jika tidak terdengar, periksa default audio Windows dan Volume Mixer. Volume dan perangkat keluaran berbeda pada tiap laptop.</p></div></div>
+</section>
+<section id="pengujian">
+  <h2>Hasil pengujian</h2><p class="lead">Bukti yang tersedia dari pengembangan proyek dan skenario untuk mengulangi uji versi final.</p>
+  <div class="panel"><h3>RQT Graph asli</h3><p>Jalankan kedua node, buka terminal ketiga yang telah diaktifkan, kemudian jalankan:</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>ros2 run rqt_graph rqt_graph</code></pre></div><p>Pilih <strong>Nodes/Topics (all)</strong>, nonaktifkan filter Dead sinks dan Leaf topics, lalu Refresh. Hal ini menampilkan dua node proyek, dua topic dari controller, dan lima topic sensor yang dipublikasikan simulator.</p>
+    <figure class="shot full"><a class="image-link" href="images/rqt-graph.webp"><img src="images/rqt-graph.webp" alt="Screenshot RQT Graph memperlihatkan wheelchair_controller, cmd_vel, speed_level, wheelchair_simulator, scan dan empat topic ultrasonic"></a><figcaption><b>RQT Graph Smart Wheelchair</b><span>Bukti asli dari proses pengujian node. Klik gambar untuk melihat ukuran penuh.</span></figcaption></figure>
+    <p style="margin-top:12px">Graph membuktikan hubungan publisher–subscriber dan publikasi topic. Ia belum membuktikan setiap data sensor benar atau setiap fitur bekerja pada semua perangkat; pengujian fungsional tetap diperlukan.</p>
+  </div>
+  <div class="panel"><h3>Pengamatan pembacaan LiDAR</h3><div class="spec"><div><b>360</b>Sampel per scan menurut konfigurasi</div><div><b>0,01745 rad</b>Resolusi sudut pada echo terdahulu</div><div><b>≈10 Hz</b>Laju teramati pada uji sebelum V5.1</div></div><p style="margin-top:12px">Pada pengujian terdahulu, <code>ros2 topic echo /scan --once</code> menampilkan frame <code>laser_frame</code>, range minimum sekitar 0,02 m, maksimum 3,0 m, serta nilai jarak dan <code>.inf</code>. Laju dari <code>ros2 topic hz /scan</code> berada mendekati 10 Hz setelah beberapa sampel. Angka tersebut adalah observasi pada tahap pengembangan, bukan benchmark V5.1 yang diulang.</p></div>
+  <h3 style="margin:24px 0 12px">Galeri bukti simulasi</h3>
+  <div class="gallery">
+    <figure class="shot full"><a class="image-link" href="images/simulator.png" hidden><img data-src="images/simulator.png" alt="Tampilan simulator Smart Campus dengan kursi roda, sensor, dashboard dan pejalan kaki"></a><div class="missing">Tambahkan screenshot keseluruhan simulator.<br><code>images/simulator.png</code></div><figcaption><b>Smart Campus V5.1</b><span>Visualisasi peta dan dashboard saat kedua node aktif.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/auto-brake.png" hidden><img data-src="images/auto-brake.png" alt="Kondisi auto brake pada simulator"></a><div class="missing">Tambahkan screenshot auto brake.<br><code>images/auto-brake.png</code></div><figcaption><b>Deteksi dan pengereman virtual</b><span>Indikator saat gerak tertahan dekat rintangan.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/gamepad.png" hidden><img data-src="images/gamepad.png" alt="Terminal controller menunjukkan informasi koneksi gamepad"></a><div class="missing">Tambahkan screenshot controller.<br><code>images/gamepad.png</code></div><figcaption><b>Input gamepad</b><span>Informasi perangkat pada terminal controller.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/lidar.png" hidden><img data-src="images/lidar.png" alt="Visual sinar LiDAR pada simulator"></a><div class="missing">Jika tersedia, tambahkan gambar LiDAR.<br><code>images/lidar.png</code></div><figcaption><b>Visual sensor LiDAR</b><span>Garis sinar virtual berhenti saat mencapai rintangan.</span></figcaption></figure>
+  </div>
+  <h3 style="margin-top:26px">Matriks pengujian fungsional</h3>
+  <div class="table-wrap"><table><thead><tr><th>Skenario</th><th>Verifikasi yang diharapkan</th><th>Catatan hasil</th></tr></thead><tbody>
+    <tr><td>Build package</td><td>colcon selesai dan executable tersedia</td><td><span class="status">Build ROS 2 teramati berhasil</span></td></tr>
+    <tr><td>Keyboard dan kontrol gerak</td><td>Gerak mengikuti Twist dan stop saat input dilepas</td><td><span class="status">Berfungsi pada tahap pengembangan</span></td></tr>
+    <tr><td>RQT Graph</td><td>2 node proyek dan 7 topic utama terlihat</td><td><span class="status">Terbukti pada screenshot</span></td></tr>
+    <tr><td>LiDAR</td><td>Scan terbit dengan jarak valid</td><td><span class="status">Teramati ≈10 Hz sebelum V5.1</span></td></tr>
+    <tr><td>Collision guard</td><td>Kursi roda tidak menembus rintangan</td><td><span class="status">Uji logika lulus; pernah diuji visual</span></td></tr>
+    <tr><td>Ultrasonik dan pejalan kaki</td><td>Rintangan dinamis terdeteksi, tidak ikut dipercepat</td><td><span class="status">Uji logika simulasi lulus</span></td></tr>
+    <tr><td>Gamepad dan level</td><td>Gerak serta level tersinkron setelah kalibrasi</td><td><span class="status partial">Diuji dengan mock; perlu uji perangkat lanjutan</span></td></tr>
+    <tr><td>Alarm suara</td><td>Dua pola audio berbeda dan tombol Tes suara</td><td><span class="status partial">Perbaikan tersedia; hasil speaker belum terkonfirmasi penuh</span></td></tr>
+  </tbody></table></div>
+  <div class="panel"><h3>Pengujian logika tanpa GUI</h3><p>File V5.1 menyediakan mode self-test. Jalankan dari root package repository atau sesuaikan lokasi file. Pengujian mencakup mapping controller, level, ray geometry, collision, independensi gerak pejalan kaki serta validasi dan pemanggilan audio menggunakan mock.</p><div class="codeblock"><div class="codebar">CMD · Pixi aktif, root repository</div><pre><code>python smart_wheelchair\smart_wheelchair\wheelchair_controller.py --self-test
+python smart_wheelchair\smart_wheelchair\wheelchair_simulator.py --self-test</code></pre></div><p>Self-test tidak membuktikan komunikasi ROS 2 nyata, keluaran audio fisik, atau kompatibilitas setiap gamepad. Ulangi pengujian dengan dua node aktif pada perangkat pengguna.</p></div>
+</section>
+<section id="troubleshooting">
+  <h2>Kendala dan troubleshooting</h2><p class="lead">Masalah yang tercatat saat pengerjaan, penyebab, langkah penanganan, serta statusnya.</p>
+  <details open><summary>1. <code>colcon</code> tidak dikenali pada CMD</summary><div class="detail-body"><p><strong>Penyebab:</strong> terminal belum memuat environment Pixi dan ROS 2.</p><p><strong>Solusi:</strong> jalankan <code>pixi shell</code> dari folder Lyrical, <code>call local_setup.bat</code>, kemudian pindah ke workspace. Cek <code>colcon --help</code> sebelum build.</p><p><strong>Status:</strong> build dapat dilanjutkan setelah aktivasi.</p></div></details>
+  <details><summary>2. SyntaxError pada <code>setup.py</code></summary><div class="detail-body"><p><strong>Gejala:</strong> kurung penutup <code>}</code> tidak cocok dengan <code>(</code> saat colcon membaca manifest Python.</p><p><strong>Penanganan:</strong> rapikan sintaks <code>setup()</code> dan struktur <code>entry_points</code>. Jalankan <code>python -m py_compile setup.py</code> dari folder package, lalu rebuild.</p></div></details>
+  <details><summary>3. AttributeError: <code>update_simulation</code> tidak ditemukan</summary><div class="detail-body"><p><strong>Penyebab:</strong> fungsi callback timer berada di luar class karena indentasi Python.</p><p><strong>Solusi:</strong> letakkan method di dalam class dengan indentasi konsisten, simpan file, rebuild package. Deteksi tabrakan kemudian dapat diuji kembali.</p></div></details>
+  <details><summary>4. Kursi roda menembus objek atau terasa lambat</summary><div class="detail-body"><p>Visualisasi awal belum memperhitungkan footprint dan koordinat objek dengan baik. Collision guard menggunakan jarak pusat ke persegi panjang; substep membatasi perpindahan pada pengali tinggi. Kecepatan nominal controller dipertahankan, sedangkan pengali visual mempersingkat pengujian.</p></div></details>
+  <details><summary>5. Pengali kecepatan membuat pejalan kaki ikut bergerak cepat</summary><div class="detail-body"><p>Versi lama menggunakan waktu simulasi yang sama untuk semua objek. V5 memisahkan waktu pejalan kaki dari waktu gerakan kursi roda. Pengali hanya memengaruhi gerak kursi roda. Uji logika independensi waktu lulus.</p></div></details>
+  <details><summary>6. Gerakan gamepad kurang halus atau level tidak tampil</summary><div class="detail-body"><p>Respons input diperbaiki menggunakan radial deadzone dan target polling 60 Hz. V5 menambahkan <code>/speed_level</code>. Pada V5.1, native XInput diprioritaskan untuk perangkat kompatibel dan tombol B pada keyboard membuka mapping ulang level.</p><p><strong>Verifikasi:</strong> <code>ros2 topic echo /speed_level</code>. Indikator level harus berubah saat tombol dikalibrasi dan ditekan. Level nominal dan pengali dashboard adalah dua pengaturan berbeda. Pengujian gamepad fisik masih perlu dilanjutkan.</p></div></details>
+  <details><summary>7. Alarm tidak terdengar</summary><div class="detail-body"><p>V4/V5 menggunakan fungsi beep Windows; pada laptop pengujian alarm tidak terdengar. V5.1 menggantinya dengan WAV PCM yang diputar melalui audio Windows, ditambah tombol Tes suara dan pola berbeda untuk peringatan serta brake.</p><p>Aktifkan alarm, tekan Tes suara, periksa Volume Mixer/default output, dan lihat pesan error di terminal. Ini merupakan perbaikan yang diimplementasikan; keluaran speaker belum dapat dijamin pada perangkat lain.</p></div></details>
+  <details><summary>8. Dependency <code>std_msgs</code> redundan</summary><div class="detail-body"><p>Manifest mendeklarasikan depend dan exec_depend untuk paket yang sama. Hapus deklarasi exec_depend yang redundan jika depend sudah ada. Rebuild package. Warning ini muncul dalam pengujian sementara build tetap selesai.</p></div></details>
+  <details><summary>9. Warning RTI Connext DDS dan plugin RQT</summary><div class="detail-body"><p>Instalasi menampilkan warning environment RTI Connext dan plugin XML RQT. Pada perangkat pengujian, talker–listener dan RQT Graph tetap berfungsi; warning dicatat tanpa mengubah middleware. Jika komunikasi gagal pada instalasi lain, periksa dependency dan RMW yang benar-benar digunakan.</p></div></details>
+  <details><summary>10. Graph terlalu kecil atau topic sensor tidak muncul</summary><div class="detail-body"><p>RQT awalnya berada pada mode Nodes only dan menyembunyikan dead sinks serta leaf topics. Ubah ke Nodes/Topics (all), nonaktifkan kedua filter, maksimalkan jendela dan tekan Refresh. Screenshot asli setelah pengaturan menunjukkan 2 node dan 7 topic.</p></div></details>
+  <details><summary>11. Git warning LF akan diganti CRLF</summary><div class="detail-body"><p>Git memberi peringatan konversi akhir baris karena Windows. Commit dan push source berjalan berhasil. Warning tersebut bukan error Python. Gunakan pengaturan line ending yang konsisten bila bekerja lintas sistem operasi.</p></div></details>
+</section>
+<section id="evaluasi">
+  <h2>Analisis dan pengembangan lanjutan</h2><p class="lead">Relevansi dengan pembelajaran Teknik Biomedis dan analisis teknologi asistif.</p>
+  <div class="panel"><h3>Hubungan dengan CPMK 10.2</h3><p>Teknologi mobilitas asistif mempertemukan kebutuhan pengguna, antarmuka input, pengolahan sensor dan sistem kendali. Proyek menguji bagaimana rancangan modular ROS 2 dapat memisahkan data kontrol dari observasi lingkungan. Analisis ini menunjukkan manfaat simulasi sebelum merancang implementasi fisik: skenario dapat diulang, parameter mudah diubah, serta risiko eksperimen pada manusia dihindari.</p><p>Keyboard dan gamepad memiliki karakter berbeda: keyboard menghasilkan target diskrit, sedangkan analog memberi sinyal proporsional tetapi membutuhkan kalibrasi dan penanganan drift. LiDAR memberikan observasi lingkungan 360°, sedangkan ultrasonik menyediakan pembacaan terarah. Dalam model ini keduanya berasal dari geometri yang sama, jadi bukan bukti fusi sensor fisik independen. Peringatan dan brake berbasis aturan mudah dijelaskan, tetapi belum mampu merencanakan rute sendiri seperti sistem navigasi otomatis.</p></div>
+  <div class="grid2"><div class="panel"><h3>Keterbatasan saat ini</h3><ul><li>Denah kampus bersifat ilustratif dan bukan hasil pengukuran atau verifikasi aksesibilitas bangunan nyata.</li><li>Sensor tidak memasukkan noise, pantulan, material, latensi fisik, atau kegagalan sensor.</li><li>Footprint dan auto brake merupakan aturan geometris sederhana, bukan dinamika pengereman riil.</li><li>Pejalan kaki memakai waypoint dan penghindaran lokal, bukan model perilaku manusia penuh.</li><li>Kompatibilitas semua gamepad dan audio pada laptop lain belum divalidasi.</li></ul></div><div class="panel"><h3>Pengembangan lanjutan (virtual)</h3><ul><li>Uji ulang stabilitas controller dan alarm pada beberapa perangkat.</li><li>Tambah skenario pengujian berulang, pencatatan kejadian dan statistik respons.</li><li>Model ketidakpastian sensor dan keterlambatan komunikasi pada simulator.</li><li>Dukung peta bertingkat dan variasi skenario pejalan kaki.</li><li>Eksplorasi navigasi otonom dan perencanaan rute di lingkungan simulasi.</li></ul></div></div>
+  <div class="callout"><p><strong>Kesimpulan:</strong> package mengimplementasikan persyaratan utama tugas berupa publisher dari input device dan subscriber yang menampilkan output virtual. Fitur tambahan mendukung pembelajaran deteksi rintangan serta kontrol gerak, dengan keterbatasan yang dijelaskan secara transparan.</p></div>
+</section>
+<section id="sumber">
+  <h2>Source code dan referensi</h2>
+  <div class="panel"><h3>Repository proyek</h3><p>Source code final berada pada repository <a href="https://github.com/arifa123430107-debug/wheelchair-sim">wheelchair-sim</a>, folder <code>smart_wheelchair/</code>. Versi awal unggahan V5.1 tercatat pada commit <code>b8feea1</code>.</p><ul><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_controller.py">Kode wheelchair_controller.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_simulator.py">Kode wheelchair_simulator.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/tree/main/smart_wheelchair">Metadata dan struktur package</a></li></ul></div>
+  <div class="panel"><h3>Referensi teknis</h3><ul class="references"><li><a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html">ROS 2 — Instalasi biner Windows, Lyrical Luth</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html">salinan dokumentasi</a>.</li><li><a href="https://github.com/ros2/ros2/releases">ROS 2 Releases — berkas instalasi resmi</a>.</li><li><a href="https://pixi.sh/latest/">Pixi — dokumentasi pengelola lingkungan</a>.</li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs — sumber publikasi GitHub Pages</a>.</li><li>Source code Smart Wheelchair V5.1 serta log dan screenshot pengujian proyek, 28–30 Desember 2026.</li></ul></div>
+</section>
+<footer class="footer"><span>Smart Wheelchair Sim V5.1 · Proyek pembelajaran ROS 2</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+</div></main>
+</div>
+<script>
+(function(){
+ const menu=document.getElementById('menu'), sidebar=document.getElementById('sidebar');
+ menu.addEventListener('click',()=>{const on=sidebar.classList.toggle('open');menu.setAttribute('aria-expanded',String(on));});
+ const links=[...document.querySelectorAll('.nav-link')];
+ for(const link of links)link.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('active',x===link));sidebar.classList.remove('open');menu.setAttribute('aria-expanded','false');});
+ const search=document.getElementById('search'), noMatches=document.getElementById('search-empty');
+ search.addEventListener('input',()=>{const query=search.value.trim().toLowerCase();let count=0;
+ for(const link of links){const section=document.querySelector(link.getAttribute('href'));const matched=!query||link.textContent.toLowerCase().includes(query)||section.textContent.toLowerCase().includes(query);link.style.display=matched?'':'none';if(matched)count++;}
+ noMatches.style.display=count?'none':'block';});
+ const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+ function activeSection(){let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=152)active=section;}links.forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id));}
+ window.addEventListener('scroll',activeSection,{passive:true});activeSection();
+ document.querySelectorAll('.codeblock').forEach(block=>{const code=block.querySelector('code'),bar=block.querySelector('.codebar'),btn=document.createElement('button');btn.type='button';btn.className='copy';btn.textContent='Salin';btn.setAttribute('aria-label','Salin perintah');bar.appendChild(btn);
+ btn.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(code.innerText);}else{const tmp=document.createElement('textarea');tmp.value=code.innerText;tmp.style.position='fixed';tmp.style.opacity='0';document.body.appendChild(tmp);tmp.select();if(!document.execCommand('copy'))throw Error('copy gagal');tmp.remove();}btn.textContent='Tersalin';}catch{btn.textContent='Gagal — salin manual';}setTimeout(()=>{btn.textContent='Salin';},1800);});});
+ document.querySelectorAll('img[data-src]').forEach(img=>{const fig=img.closest('figure'),link=img.parentElement,missing=fig.querySelector('.missing');
+ const show=()=>{link.hidden=false;missing.hidden=true;};img.addEventListener('load',show,{once:true});img.addEventListener('error',()=>{link.hidden=true;missing.hidden=false;},{once:true});img.src=img.dataset.src;if(img.complete&&img.naturalWidth>0)show();});
+})();
+</script>
+</body>
+</html>

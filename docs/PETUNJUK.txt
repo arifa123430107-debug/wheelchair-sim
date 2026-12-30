@@ -1,0 +1,22 @@
+CARA MEMASANG DOKUMENTASI
+
+1. Buka repository lokal: C:\Users\User\Documents\visual studio code\wheelchair-sim
+2. Salin folder docs dari paket ini ke repository. Jika docs sudah ada, pilih gabungkan folder (jangan hapus screenshot yang sudah disimpan).
+3. Salin README.md ke root repository untuk menggantikan README awal.
+4. Buka docs\index.html di VS Code, Ctrl+F "[Nama mata kuliah]" atau "EDIT DI SINI". Ganti nama mata kuliah, program studi, universitas, nama anggota dan kontribusinya. Tambah/hapus kartu anggota sesuai jumlah anggota. Jangan masukkan alamat, kontak pribadi, atau informasi sensitif.
+5. Tempatkan screenshot asli tambahan pada docs\images dengan nama:
+   package-tree.png, simulator.png, auto-brake.png, gamepad.png, lidar.png (opsional).
+   rqt-graph.webp sudah disertakan sebagai bukti RQT Graph asli.
+   Pastikan format dan nama file sesuai, bukan sekadar mengubah ekstensi.
+6. Klik dua kali docs\index.html untuk memeriksa tampilan dan isi.
+7. Jalankan CMD dari root repository:
+   git add README.md docs/
+   git status
+   git commit -m "Add Smart Wheelchair project documentation"
+   git push origin main
+8. Di GitHub, buka repository > Settings > Pages. Pada Source pilih Deploy from a branch, branch main, folder /docs, lalu Save.
+9. Cek URL resmi yang ditampilkan GitHub Pages setelah deploy selesai.
+   URL yang diperkirakan: https://arifa123430107-debug.github.io/wheelchair-sim/
+10. Sebelum menyerahkan tugas, isi semua placeholder identitas dan gambar wajib yang belum tersedia. Jangan mengklaim pengujian fisik atau hasil yang belum dikonfirmasi.
+
+File .nojekyll sengaja disertakan agar GitHub Pages menyajikan HTML sebagai situs statis.
