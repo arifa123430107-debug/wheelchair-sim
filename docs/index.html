@@ -105,6 +105,153 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
 @media(max-width:520px){.topbar-inner{padding:0 12px;gap:8px}.brand{font-size:13px;gap:8px}.brand small{font-size:10px}.mark{width:30px;height:30px;font-size:14px}.github,.menu-btn{font-size:11px;padding:7px 8px}.top-actions{gap:6px}.hero{padding:34px 16px 30px}.hero h1{font-size:43px;margin:12px 0 16px}.hero p{font-size:15px}.hero-links{margin-top:16px;gap:8px}.btn{padding:10px 12px;font-size:12px}.campus-drawing{padding:10px}.map-top{font-size:11px;margin-bottom:8px}.map-top small{font-size:10px}.map-legend{gap:8px}.content{padding:0 16px}.stats{margin:0 16px}.grid2,.grid3,.gallery{grid-template-columns:1fr}#fitur .grid3{gap:0}.stat{padding:16px}.stat b{font-size:25px}section>h2{font-size:28px}.content section{padding-top:26px;margin-bottom:38px}.panel{padding:16px}.step{padding:20px 0 20px 40px}.step:before{width:28px;height:32px;top:20px}.step h3{font-size:17px}.step p{font-size:14px}.flow{padding:12px}.spec div{padding:12px}.spec b{font-size:15px}th,td{padding:10px}.footer{display:block}}
 @media(max-width:350px){.brand small{display:none}.brand{font-size:12px}.topbar-inner{padding:0 8px;gap:6px}.top-actions{gap:5px}.mark{width:27px;height:27px}.hero h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Penyempurnaan ukuran teks dan perataan; tetap mengikuti desain awal. */
+body { font-size: 17px; line-height: 1.72; }
+.content p, .content .detail-body p, .content .step p, .content .card p,
+.content .milestone p, .content .callout p {
+  text-align: justify; text-justify: inter-word; text-align-last: left;
+  hyphens: auto; overflow-wrap: break-word;
+}
+.content section > h2 { text-align: center; font-size: clamp(30px,3.1vw,37px); margin-bottom: 20px; }
+.content section > .lead { max-width: 900px; margin: 0 auto 24px; text-align: center; text-align-last: center; font-size: 16px; line-height: 1.65; }
+.content section > h3, .panel h3, .step h3 { font-size: 20px; }
+.panel h4 { font-size: 17px; }
+.card h3, #fitur .card h3 { text-align: center; font-size: 18px; margin-bottom: 10px; }
+.card p, #fitur .card p, .step p, .milestone p, .detail-body { font-size: 16px; line-height: 1.72; }
+#pendahuluan .intro-copy { max-width: 860px; margin: 0 auto; font-size: 17px; line-height: 1.82; }
+#pendahuluan .intro-copy > p { margin: 0 0 18px; }
+#pendahuluan .callout { margin: 24px 0 0; }
+.callout { font-size: 15.5px; line-height: 1.7; }
+/* Nilai ringkas dan label yang harus dipindai sekilas. */
+.stat, .stat:first-child, .stat:nth-child(3), .stat:last-child {
+  text-align: center; padding: 23px 16px 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.stat b { font-size: clamp(29px,3.0vw,40px); line-height: 1.12; }
+.stat span { font-size: 15px; line-height: 1.4; text-align: center; margin-top: 9px; }
+#tim .team-meta { text-align: center; text-align-last: center; font-size: 15.5px; line-height: 1.75; }
+#tim .group-card { justify-content: center; align-items: center; text-align: center; min-height: 110px; }
+#tim .group-card > div { width: 100%; min-width: 0; }
+#tim .group-card h3, #tim .group-card p { text-align: center; text-align-last: center; overflow-wrap: anywhere; }
+.spec div { text-align: center; font-size: 15px; line-height: 1.55; padding: 17px 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.spec b { font-size: 18px; margin-bottom: 6px; }
+.flow-node { align-items: center; text-align: center; font-size: 14px; }
+.flow-node b { font-size: 16px; }
+.flow-node small { font-size: 13px; }
+.flow-node code { font-size: 12px; width: auto; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+.outputs { justify-content: center; text-align: center; }
+.outputs .out-label { font-size: 14px; }
+.outputs code { font-size: 13px; }
+/* Paragraf pada tabel tetap justify; label dan heading tabel diratakan tengah. */
+table { font-size: 15px; line-height: 1.6; }
+th { text-align: center; vertical-align: middle; }
+td { text-align: justify; text-align-last: left; hyphens: auto; }
+td:first-child, .topic-table td:nth-child(2) { text-align: center; text-align-last: center; vertical-align: middle; }
+td .status { text-align: center; text-align-last: center; font-size: 14px; }
+td:has(> .status) { text-align: center; text-align-last: center; vertical-align: middle; }
+.status { line-height: 1.5; }
+/* Gambar dan keterangan pendek. Kode, tree, navigasi dan instruksi terminal tetap rata kiri. */
+.shot figcaption, .campus-drawing figcaption { text-align: center; line-height: 1.6; }
+.shot figcaption b { font-size: 16px; }
+.shot figcaption span { font-size: 14px; }
+.campus-drawing figcaption { font-size: 13px; }
+.map-legend { justify-content: center; font-size: 12px; text-align: center; }
+.map-top { font-size: 14px; }
+.map-top small { font-size: 12px; }
+.missing { font-size: 14px; }
+.hero p { font-size: 17px; text-align: justify; text-align-last: left; hyphens: auto; }
+.eyebrow { font-size: 13px; }
+.tech-stack { font-size: 13px; }
+.btn { font-size: 15px; }
+.brand small { font-size: 12px; }
+.top-link, .nav-link, .search input { font-size: 14px; }
+.nav-heading { font-size: 12px; }
+.github, .menu-btn { font-size: 13px; }
+.sidebar-note, .search-note { font-size: 13px; }
+pre { font-size: 14px; text-align: left; line-height: 1.65; }
+.codebar { font-size: 13px; text-align: left; }
+.copy { font-size: 12px; }
+summary { font-size: 16px; }
+.footer { justify-content: center; text-align: center; font-size: 14px; }
+/* Jangan biarkan ukuran huruf baru menimbulkan overflow pada layar menengah. */
+@media (max-width: 980px) {
+  .flow-node { padding: 12px 8px; }
+  .flow-node b { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .stat, .stat:first-child, .stat:nth-child(3), .stat:last-child { padding: 19px 12px; }
+  .stat span { font-size: 14px; }
+  .flow-node { padding: 15px 12px; }
+  .content section > h2 { font-size: 29px; }
+  .hero p { max-width: none; }
+  .content section > .lead { font-size: 16px; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .content section > h2 { font-size: 27px; margin-bottom: 15px; }
+  .content section > h3, .panel h3, .step h3 { font-size: 19px; }
+  #pendahuluan .intro-copy { font-size: 16px; line-height: 1.75; }
+  .content .card p, #fitur .card p, .content .step p, .content .milestone p, .detail-body { font-size: 16px; }
+  .callout { font-size: 15px; }
+  /* Paragraf di layar sempit tetap rata kiri agar spasi antarkata tidak melebar. */
+  .content p, .content .detail-body p, .content .step p, .content .card p,
+  .content .milestone p, .content .callout p, .hero p { text-align: left; text-align-last: left; }
+  .content section > .lead, #tim .team-meta, #tim .group-card p { text-align: center; text-align-last: center; }
+  .stat, .stat:first-child, .stat:nth-child(3), .stat:last-child { padding: 17px 10px; }
+  .stat b { font-size: 29px; }
+  .stat span { font-size: 14px; }
+  .spec div { font-size: 14px; padding: 12px 8px; }
+  .spec b { font-size: 16px; }
+  .map-top { font-size: 12px; }
+  .map-top small { font-size: 11px; }
+  .map-legend { font-size: 11px; }
+  .campus-drawing figcaption { font-size: 12px; }
+  .hero p { font-size: 16px; }
+  .btn { font-size: 13px; }
+  .brand small { font-size: 10.5px; }
+  .github, .menu-btn { font-size: 12px; padding: 7px 8px; }
+  table { font-size: 14px; }
+  td { text-align: left; text-align-last: left; }
+  pre { font-size: 13px; }
+  .codebar { font-size: 12px; }
+  .footer { display: flex; flex-direction: column; align-items: center; }
+}
+@media (max-width: 350px) {
+  .github, .menu-btn { font-size: 11px; padding: 6px 7px; }
+}
+
+
+/* Pengujian: tabel berbasis bukti tanpa warna status yang ambigu. */
+.verification-report{margin:30px 0 28px;min-width:0}
+.verification-report > h3{font-size:23px;margin:0 0 8px;color:var(--ink)}
+.verification-report .verification-intro{margin:0 0 24px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.verification-report h4{font-size:17px;margin:24px 0 10px;color:var(--ink);font-weight:700}
+.verification-report .verification-wrap{margin:0 0 24px;border:0;background:transparent;border-radius:0;overflow-x:auto}
+.verification-report .verification-table{width:100%;border-collapse:collapse;table-layout:fixed;background:transparent;font-size:15px;line-height:1.6}
+.verification-report .verification-table thead th{background:transparent;color:var(--muted);font-weight:600;font-size:13.5px;border-top:1px solid #a9b6c2;border-bottom:1px solid #a9b6c2;padding:11px 14px;text-align:left;vertical-align:middle}
+.verification-report .verification-table thead th:first-child{width:30%}
+.verification-report .verification-table tbody tr{background:transparent}
+.verification-report .verification-table tbody th,.verification-report .verification-table tbody td{padding:15px 14px;border-bottom:1px solid var(--line);border-top:0;text-align:left;text-align-last:left;vertical-align:top;color:var(--ink);overflow-wrap:anywhere;hyphens:none}
+.verification-report .verification-table tbody th{background:transparent;font-weight:650;font-size:15.5px;line-height:1.6}
+.verification-report .verification-table td strong{font-weight:650;display:block;margin-bottom:3px;line-height:1.5;color:var(--ink)}
+.verification-report .verification-table td span{display:block;color:var(--muted);font-size:15px;line-height:1.65}
+.verification-report .verification-notes{margin-top:26px;padding:3px 0 0 18px;border-left:2px solid #7c90a0}
+.verification-report .verification-notes h4{margin:0 0 12px}
+.verification-report .verification-notes dl{margin:0 0 12px}
+.verification-report .verification-notes dl > div + div{margin-top:14px}
+.verification-report .verification-notes dt{font-weight:650;font-size:15.5px;margin-bottom:4px}
+.verification-report .verification-notes dd{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7;text-align:justify;text-align-last:left;hyphens:auto}
+.verification-report .verification-notes p{font-size:14px;line-height:1.65;color:var(--subtle);margin:14px 0 0}
+@media(max-width:600px){
+ .verification-report .verification-table thead th:first-child{width:33%}
+ .verification-report .verification-table thead th,.verification-report .verification-table tbody td,.verification-report .verification-table tbody th{padding:11px 8px}
+ .verification-report .verification-table tbody th{font-size:14px}
+ .verification-report .verification-table td,.verification-report .verification-table td span{font-size:14px}
+ .verification-report .verification-notes{padding-left:12px}
+ .verification-report .verification-notes dd{text-align:left;text-align-last:left}
+}
+
 </style>
 <noscript><style>.sidebar{display:block;position:relative;top:auto;right:auto;width:auto;max-height:none;box-shadow:none;margin:16px}.menu-btn{display:none}</style></noscript>
 </head>
@@ -142,7 +289,7 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
 <section id="beranda" aria-label="Beranda" style="margin-bottom:0">
   <div class="hero-shell"><div class="hero">
     <div><div class="eyebrow">ROS 2 Lyrical · Python · V5.1</div>
-      <h1>Smart<br>Wheelchair <span>Sim</span></h1>
+      <h1>Smart<br>Wheelchair <span>Simulator</span></h1>
       <p>Simulasi kursi roda cerdas berbasis ROS 2 dengan kontrol keyboard dan gamepad, sensor virtual, serta pengereman otomatis di lingkungan kampus 2D.</p>
       <ul class="tech-stack" aria-label="Teknologi proyek"><li>Python</li><li>Tkinter</li><li>ROS 2</li><li>LiDAR virtual</li></ul>
       <div class="hero-links"><a class="btn btn-primary" href="#instalasi">Mulai instalasi ↓</a><a class="btn btn-secondary" href="#pengujian">Lihat pengujian</a></div>
@@ -161,7 +308,7 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
 <div class="content">
 <section id="tim">
   <h2>Tim pengembang</h2>
-  <p class="team-meta"><strong>Program studi:</strong> <span class="editable">Teknik Biokedis</span> · <span class="editable">Institut Teknologi Sumatera</span><br><strong>Mata kuliah:Robotika</strong> <span class="editable">Robotika Medis</span></p>
+  <p class="team-meta"><strong>Program studi:</strong> <span class="editable">Teknik Biomedis</span> · <span class="editable">Institut Teknologi Sumatera</span><br><strong>Mata kuliah:</strong> <span class="editable">Robotika Medis</span></p>
   <div class="grid3">
     <div class="card group-card"><div><h3><span class="editable">Elisa Karunialita Sitorus</span></h3><p>123430073</p></div></div>
     <div class="card group-card"><div><h3><span class="editable">Arifa Lutfiah</span></h3><p>123430107</p></div></div>
@@ -169,8 +316,12 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
   </div>
 </section>
 <section id="pendahuluan">
-  <h2>Pendahuluan</h2><p class="lead">Teknologi asistif dapat mendukung mobilitas pengguna melalui antarmuka kontrol yang mudah digunakan dan pemantauan lingkungan.</p>
-  <div class="panel"><h3>Latar belakang dan tujuan</h3><p>Di ruang publik seperti kampus, pengguna kursi roda berhadapan dengan koridor, furnitur, pintu, kendaraan dan orang yang bergerak. Proyek ini memodelkan lingkungan tersebut agar mekanisme kontrol serta deteksi rintangan dapat dipelajari secara virtual.</p><p>Tujuannya adalah menerapkan komunikasi publisher–subscriber pada ROS 2, memetakan input keyboard dan gamepad ke perintah gerak, membuat sensor LiDAR dan ultrasonik virtual, serta menguji respons sistem terhadap rintangan. Pengguna dapat melihat posisi, orientasi, kecepatan, jarak sensor dan kondisi peringatan pada dashboard.</p><div class="callout"><p><strong>Ruang lingkup:</strong> seluruh gerak, sensor dan pengereman terjadi dalam simulasi. Proyek ini tidak mengontrol motor kursi roda nyata dan belum divalidasi sebagai perangkat medis.</p></div></div>
+  <h2>Pendahuluan</h2>
+  <div class="intro-copy">
+    <p>Pengguna kursi roda di lingkungan kampus perlu melewati koridor, pintu, furnitur, kendaraan, dan pejalan kaki yang bergerak. Kondisi tersebut menjadi latar belakang pengembangan <strong>Smart Wheelchair Simulator</strong>, sebuah simulasi 2D untuk mempelajari kendali kursi roda dan deteksi rintangan dalam lingkungan virtual.</p>
+    <p>Proyek ini menerapkan komunikasi publisher–subscriber pada ROS 2 untuk menghubungkan input keyboard dan gamepad dengan simulator. Sensor LiDAR dan ultrasonik virtual digunakan untuk membaca jarak objek, sedangkan sistem collision detection dan pengereman otomatis merespons rintangan. Posisi, orientasi, kecepatan, jarak sensor, dan status peringatan ditampilkan melalui dashboard.</p>
+    <div class="callout"><p><strong>Ruang lingkup:</strong> seluruh gerak, pembacaan sensor, dan pengereman berlangsung dalam simulasi. Proyek ini tidak mengontrol motor kursi roda nyata dan belum divalidasi sebagai perangkat medis.</p></div>
+  </div>
 </section>
 <section id="fitur">
   <h2>Fitur sistem</h2><p class="lead">Komponen utama yang diimplementasikan pada versi V5.1.</p>
@@ -207,7 +358,7 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
   <tr><td><code>/ultrasonic/right</code></td><td><code>sensor_msgs/msg/Range</code></td><td>Simulator → topic sensor kanan.</td></tr>
   </tbody></table></div>
   <div class="grid2"><div class="panel"><h3>Node controller</h3><p>Fungsi <code>read_inputs()</code> mengambil input, menerapkan deadzone pada analog, memperbarui kecepatan secara bertahap dan membatasi perintah nominal. <code>publish_command()</code> mengirim Twist; <code>publish_level()</code> mengirim level.</p><p>Kecepatan maju dipengaruhi level 1–5. Kecepatan belok tidak ikut diturunkan oleh level maju. Kalibrasi dapat menyesuaikan tombol perangkat.</p></div><div class="panel"><h3>Node simulator</h3><p>Callback subscriber memperbarui perintah terakhir. Model menghitung posisi dalam substep, memeriksa tabrakan, melakukan ray casting, lalu menampilkan hasil dengan Tkinter. Publisher memperbarui sensor pada target 10 Hz.</p><p>Jika pesan kontrol tidak diterima lebih dari 0,5 s, perintah virtual dikosongkan. Reset posisi menahan gerak hingga kontrol netral kembali.</p></div></div>
-  <div class="panel"><h3>Model gerak dan ray casting</h3><p>Posisi diintegrasikan berdasarkan kecepatan linear dan sudut orientasi dengan skala 65 piksel per meter. Proyeksi gerak mengikuti arah heading kursi roda. LiDAR menghitung jarak perpotongan setiap sinar dengan dinding atau rintangan persegi panjang melalui metode interval (<em>slab</em>), memilih perpotongan terdekat, lalu mengonversi jarak ke meter. Nilai di luar jangkauan ditandai tak hingga.</p><p>Ultrasonik disederhanakan menjadi 13 sinar per arah dalam bidang pandang 30°. Collision guard menggunakan jarak geometris dari footprint kursi roda ke rintangan; gerakan yang mendekat melewati margin virtual ditolak. Peringatan menggunakan pembacaan sensor arah maju atau mundur. Sistem tidak memodelkan dinamika pengereman fisik.</p><div class="spec"><div><b>0,6 m/s</b>Kecepatan linear nominal maksimum</div><div><b>0,6 rad/s</b>Kecepatan sudut nominal maksimum</div><div><b>0,02–3,0 m</b>Jangkauan LiDAR ideal</div><div><b>0,02–1,5 m</b>Jangkauan ultrasonik ideal</div><div><b>0,60 m</b>Ambang peringatan virtual</div><div><b>0,14 m</b>Margin geometris brake virtual</div></div><p style="margin-top:12px;font-size:13px;color:var(--muted)">Nilai di atas merupakan parameter dalam kode untuk demonstrasi, bukan rekomendasi spesifikasi perangkat medis atau kursi roda fisik.</p></div>
+  <div class="panel"><h3>Model gerak dan ray casting</h3><p>Posisi diintegrasikan berdasarkan kecepatan linear dan sudut orientasi dengan skala 65 piksel per meter. Proyeksi gerak mengikuti arah heading kursi roda. LiDAR menghitung jarak perpotongan setiap sinar dengan dinding atau rintangan persegi panjang melalui metode interval (<em>slab</em>), memilih perpotongan terdekat, lalu mengonversi jarak ke meter. Nilai di luar jangkauan ditandai tak hingga.</p><p>Ultrasonik disederhanakan menjadi 13 sinar per arah dalam bidang pandang 30°. Collision guard menggunakan jarak geometris dari footprint kursi roda ke rintangan; gerakan yang mendekat melewati margin virtual ditolak. Peringatan menggunakan pembacaan sensor arah maju atau mundur. Sistem tidak memodelkan dinamika pengereman fisik.</p><div class="spec"><div><b>0,6 m/s</b>Kecepatan linear nominal maksimum</div><div><b>0,6 rad/s</b>Kecepatan sudut nominal maksimum</div><div><b>0,02–3,0 m</b>Jangkauan LiDAR ideal</div><div><b>0,02–1,5 m</b>Jangkauan ultrasonik ideal</div><div><b>0,60 m</b>Ambang peringatan virtual</div><div><b>0,14 m</b>Margin geometris brake virtual</div></div><p style="margin-top:12px;font-size:15px;color:var(--muted)">Nilai di atas merupakan parameter dalam kode untuk demonstrasi, bukan rekomendasi spesifikasi perangkat medis atau kursi roda fisik.</p></div>
 </section>
 <section id="instalasi">
   <h2>Instalasi ROS 2 di Windows</h2><p class="lead">Konfigurasi proyek: Windows 11, ROS 2 Lyrical Luth, Python dan Pixi. Semua contoh menggunakan Command Prompt (CMD).</p>
@@ -313,17 +464,40 @@ ros2 topic echo /ultrasonic/front --once</code></pre></div><p>Hentikan perintah 
     <figure class="shot"><a class="image-link" href="images/lidar.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/lidar.png" alt="Visual sinar LiDAR pada simulator"></a><div class="missing">Jika tersedia, tambahkan gambar LiDAR.<br><code>images/lidar.png</code></div><figcaption><b>Visual sensor LiDAR</b><span>Garis sinar virtual berhenti saat mencapai rintangan.</span></figcaption></figure>
     <figure class="shot"><a class="image-link" href="images/gamepad.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/gamepad.png" alt="Terminal controller menunjukkan informasi koneksi gamepad"></a><div class="missing">Tambahkan screenshot controller.<br><code>images/gamepad.png</code></div><figcaption><b>Input gamepad</b><span>Informasi perangkat pada terminal controller.</span></figcaption></figure>
   </div>
-  <h3 style="margin-top:26px">Matriks pengujian fungsional</h3>
-  <div class="table-wrap"><table><thead><tr><th>Skenario</th><th>Verifikasi yang diharapkan</th><th>Catatan hasil</th></tr></thead><tbody>
-    <tr><td>Build package</td><td>colcon selesai dan executable tersedia</td><td><span class="status">Build ROS 2 teramati berhasil</span></td></tr>
-    <tr><td>Keyboard dan kontrol gerak</td><td>Gerak mengikuti Twist dan stop saat input dilepas</td><td><span class="status">Berfungsi pada tahap pengembangan</span></td></tr>
-    <tr><td>RQT Graph</td><td>2 node proyek dan 7 topic utama terlihat</td><td><span class="status">Terbukti pada screenshot</span></td></tr>
-    <tr><td>LiDAR</td><td>Scan terbit dengan jarak valid</td><td><span class="status">Teramati ≈10 Hz sebelum V5.1</span></td></tr>
-    <tr><td>Collision guard</td><td>Kursi roda tidak menembus rintangan</td><td><span class="status">Uji logika lulus; pernah diuji visual</span></td></tr>
-    <tr><td>Ultrasonik dan pejalan kaki</td><td>Rintangan dinamis terdeteksi, tidak ikut dipercepat</td><td><span class="status">Uji logika simulasi lulus</span></td></tr>
-    <tr><td>Gamepad dan level</td><td>Gerak serta level tersinkron setelah kalibrasi</td><td><span class="status partial">Diuji dengan mock; perlu uji perangkat lanjutan</span></td></tr>
-    <tr><td>Alarm suara</td><td>Dua pola audio berbeda dan tombol Tes suara</td><td><span class="status partial">Perbaikan tersedia; hasil speaker belum terkonfirmasi penuh</span></td></tr>
-  </tbody></table></div>
+  <div class="verification-report" aria-labelledby="verification-title">
+    <h3 id="verification-title">Pengujian fungsional</h3>
+    <p class="verification-intro">Hasil berikut membedakan pengujian persyaratan inti ROS 2 dari pengujian fitur tambahan simulator.</p>
+    <h4>Pengujian inti sistem</h4>
+    <div class="table-wrap verification-wrap">
+      <table class="verification-table" aria-label="Pengujian inti sistem ROS 2">
+        <thead><tr><th scope="col">Skenario</th><th scope="col">Hasil dan bukti pengujian</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Build package</th><td><strong>Build ROS 2 berhasil.</strong><span>Proses <code>colcon</code> selesai dan executable dapat dijalankan.</span></td></tr>
+          <tr><th scope="row">Kontrol keyboard dan output simulator</th><td><strong>Berfungsi pada tahap pengembangan.</strong><span>Perintah <code>Twist</code> menggerakkan kursi roda virtual dan perintah berhenti dikirim ketika input dilepas.</span></td></tr>
+          <tr><th scope="row">Komunikasi antarnode</th><td><strong>Terbukti pada screenshot RQT Graph.</strong><span>Dua node proyek dan tujuh topic utama terlihat, termasuk hubungan publisher–subscriber melalui <code>/cmd_vel</code>.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>Pengujian fitur simulasi</h4>
+    <div class="table-wrap verification-wrap">
+      <table class="verification-table" aria-label="Pengujian fitur simulasi">
+        <thead><tr><th scope="col">Skenario</th><th scope="col">Hasil dan bukti pengujian</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">LiDAR virtual</th><td><strong>Publikasi scan dan laju data teramati.</strong><span>Nilai jarak diterbitkan pada <code>/scan</code>; laju sekitar 10 Hz tercatat sebelum versi V5.1.</span></td></tr>
+          <tr><th scope="row">Collision guard</th><td><strong>Uji logika lulus dan pengujian visual pernah dilakukan.</strong><span>Skenario memeriksa agar kursi roda tidak menembus rintangan.</span></td></tr>
+          <tr><th scope="row">Ultrasonik dan pejalan kaki</th><td><strong>Uji logika simulasi lulus.</strong><span>Skenario mencakup pembacaan rintangan dinamis dan independensi laju pejalan kaki terhadap pengali gerak kursi roda.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="verification-notes">
+      <h4>Catatan verifikasi perangkat tambahan</h4>
+      <dl>
+        <div><dt>Gamepad dan level kecepatan</dt><dd>Pergerakan gamepad telah dicoba. Pemetaan tombol dan sinkronisasi level pada V5.1 telah diperbaiki serta diuji dengan mock; hasil kalibrasi dan perubahan level pada perangkat fisik masih memerlukan konfirmasi.</dd></div>
+        <div><dt>Alarm suara</dt><dd>V5.1 menyediakan dua pola audio dan tombol Tes suara. Logika audio telah diuji dengan mock, tetapi keluaran suara melalui speaker laptop belum terkonfirmasi penuh.</dd></div>
+      </dl>
+      <p>Gamepad dan alarm adalah fitur tambahan di luar persyaratan minimum tugas. Catatan ini menunjukkan batas pengujian, bukan kegagalan seluruh sistem.</p>
+    </div>
+  </div>
   <div class="panel"><h3>Pengujian logika tanpa GUI</h3><p>File V5.1 menyediakan mode self-test. Jalankan dari root package repository atau sesuaikan lokasi file. Pengujian mencakup mapping controller, level, ray geometry, collision, independensi gerak pejalan kaki serta validasi dan pemanggilan audio menggunakan mock.</p><div class="codeblock"><div class="codebar">CMD · Pixi aktif, root repository</div><pre><code>python smart_wheelchair\smart_wheelchair\wheelchair_controller.py --self-test
 python smart_wheelchair\smart_wheelchair\wheelchair_simulator.py --self-test</code></pre></div><p>Self-test tidak membuktikan komunikasi ROS 2 nyata, keluaran audio fisik, atau kompatibilitas setiap gamepad. Ulangi pengujian dengan dua node aktif pada perangkat pengguna.</p></div>
 </section>
@@ -352,7 +526,7 @@ python smart_wheelchair\smart_wheelchair\wheelchair_simulator.py --self-test</co
   <div class="panel"><h3>Repository proyek</h3><p>Source code final berada pada repository <a href="https://github.com/arifa123430107-debug/wheelchair-sim" target="_blank" rel="noopener noreferrer">wheelchair-sim</a>, folder <code>smart_wheelchair/</code>. Versi awal unggahan V5.1 tercatat pada commit <code>b8feea1</code>.</p><ul><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_controller.py" target="_blank" rel="noopener noreferrer">Kode wheelchair_controller.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_simulator.py" target="_blank" rel="noopener noreferrer">Kode wheelchair_simulator.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/tree/main/smart_wheelchair" target="_blank" rel="noopener noreferrer">Metadata dan struktur package</a></li></ul></div>
   <div class="panel"><h3>Referensi teknis</h3><ul class="references"><li><a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html" target="_blank" rel="noopener noreferrer">ROS 2 — Instalasi biner Windows, Lyrical Luth</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html" target="_blank" rel="noopener noreferrer">salinan dokumentasi</a>.</li><li><a href="https://github.com/ros2/ros2/releases" target="_blank" rel="noopener noreferrer">ROS 2 Releases — berkas instalasi resmi</a>.</li><li><a href="https://pixi.sh/latest/" target="_blank" rel="noopener noreferrer">Pixi — dokumentasi pengelola lingkungan</a>.</li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Docs — sumber publikasi GitHub Pages</a>.</li><li>Source code Smart Wheelchair V5.1 serta log dan screenshot pengujian proyek, 28–30 Desember 2026.</li></ul></div>
 </section>
-<footer class="footer"><span>Smart Wheelchair Sim V5.1 · Proyek pembelajaran ROS 2</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+<footer class="footer"><span>Smart Wheelchair Simulator V5.1 · Proyek pembelajaran ROS 2</span><a href="#beranda">Kembali ke atas ↑</a></footer>
 </div></main>
 </div>
 <script>
