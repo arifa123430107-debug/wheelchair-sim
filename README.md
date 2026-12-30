@@ -6,7 +6,7 @@ Simulasi kursi roda cerdas berbasis ROS 2 Lyrical Luth dengan kontrol keyboard/g
 
 ## Dokumentasi
 
-- [Website dokumentasi GitHub Pages](https://arifa123430107-debug.github.io/wheelchair-sim/) (tersedia setelah Pages diaktifkan).
+- [Website dokumentasi GitHub Pages](https://arifa123430107-debug.github.io/wheelchair-sim/).
 - [File dokumentasi](docs/index.html).
 - [Source package](smart_wheelchair/).
 
