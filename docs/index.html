@@ -69,7 +69,7 @@ section>h2{font:700 34px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.02
 .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;min-width:0}.card h3{font-size:17px;margin-bottom:8px}.card p{color:var(--muted);font-size:14px;line-height:1.68;margin:0}
 #fitur .grid3{gap:0 36px;border-top:1px solid #b6bdc5}#fitur .card{border:0;border-radius:0;padding:20px 0;background:transparent;border-bottom:1px solid var(--line)}
 #fitur .card h3{color:var(--ink);font-size:17px}#fitur .card p{font-size:14px}
-.group-card{display:flex;align-items:flex-start;gap:12px;border-top:3px solid var(--accent);padding:22px 20px;min-height:116px}.editable{color:#774b2f;background:#fff0d7;padding:2px 4px;border-radius:2px}.team-meta{margin:18px 0 16px;color:var(--muted);font-size:14px;line-height:1.75}.team-meta strong{color:var(--ink)}
+.group-card{display:flex;align-items:flex-start;gap:12px;border-top:3px solid var(--accent);padding:22px 20px;min-height:116px}.editable{padding:2px 4px;border-radius:2px}.team-meta{margin:18px 0 16px;color:var(--muted);font-size:14px;line-height:1.75}.team-meta strong{color:var(--ink)}
 .callout{display:flex;align-items:flex-start;gap:8px;padding:16px 20px;margin:16px 0;border:1px solid var(--line);border-left:4px solid var(--accent);background:#f4f2ee;color:var(--ink);font-size:14px;border-radius:2px}.callout strong{color:var(--ink)}.callout.warn{background:#fff1d9;border-color:#e2bf85;border-left-color:#a46525;color:#6b471a}.callout.warn strong{color:#6b471a}.callout p{margin:0}
 .table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:3px;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:auto}
 th{background:var(--dark-2);color:#f6f8fa;font-weight:600;text-align:left}th,td{padding:12px 16px;vertical-align:top;overflow-wrap:anywhere}tr+tr td,tbody tr:first-child td{border-top:1px solid var(--line)}tbody tr:nth-child(even){background:#f6f6f5}td:first-child{font-weight:600}.topic-table td:first-child{min-width:155px}.topic-table td:nth-child(2){min-width:170px}
@@ -106,7 +106,6 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
 @media(max-width:350px){.brand small{display:none}.brand{font-size:12px}.topbar-inner{padding:0 8px;gap:6px}.top-actions{gap:5px}.mark{width:27px;height:27px}.hero h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<!-- Visual design refinement informed by Unslop (Damir Sokolovsky), https://github.com/heydamir/unslop (CC BY 4.0); original implementation for this project. -->
 <noscript><style>.sidebar{display:block;position:relative;top:auto;right:auto;width:auto;max-height:none;box-shadow:none;margin:16px}.menu-btn{display:none}</style></noscript>
 </head>
 <body>
@@ -162,12 +161,11 @@ details{margin:0;background:transparent;border-top:1px solid var(--line)}details
 <div class="content">
 <section id="tim">
   <h2>Tim pengembang</h2>
-  <!-- EDIT DI SINI: ganti teks dalam tanda kurung siku untuk ketiga anggota. -->
-  <p class="team-meta"><strong>Program studi:</strong> <span class="editable">[Program studi]</span> · <span class="editable">[Universitas]</span><br><strong>Mata kuliah:</strong> <span class="editable">[Nama mata kuliah]</span></p>
+  <p class="team-meta"><strong>Program studi:</strong> <span class="editable">Teknik Biokedis</span> · <span class="editable">Institut Teknologi Sumatera</span><br><strong>Mata kuliah:Robotika</strong> <span class="editable">Robotika Medis</span></p>
   <div class="grid3">
-    <div class="card group-card"><div><h3><span class="editable">[Nama anggota 1]</span></h3><p>[Kontribusi anggota 1]</p></div></div>
-    <div class="card group-card"><div><h3><span class="editable">[Nama anggota 2]</span></h3><p>[Kontribusi anggota 2]</p></div></div>
-    <div class="card group-card"><div><h3><span class="editable">[Nama anggota 3]</span></h3><p>[Kontribusi anggota 3]</p></div></div>
+    <div class="card group-card"><div><h3><span class="editable">Elisa Karunialita Sitorus</span></h3><p>123430073</p></div></div>
+    <div class="card group-card"><div><h3><span class="editable">Arifa Lutfiah</span></h3><p>123430107</p></div></div>
+    <div class="card group-card"><div><h3><span class="editable">Okta Yuriko A. L Br Simanullang</span></h3><p>123430042</p></div></div>
   </div>
 </section>
 <section id="pendahuluan">
@@ -312,8 +310,8 @@ ros2 topic echo /ultrasonic/front --once</code></pre></div><p>Hentikan perintah 
   <div class="gallery">
     <figure class="shot full"><a class="image-link" href="images/simulator.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/simulator.png" alt="Tampilan simulator Smart Campus dengan kursi roda, sensor, dashboard dan pejalan kaki"></a><div class="missing">Tambahkan screenshot keseluruhan simulator.<br><code>images/simulator.png</code></div><figcaption><b>Smart Campus V5.1</b><span>Visualisasi peta dan dashboard saat kedua node aktif.</span></figcaption></figure>
     <figure class="shot"><a class="image-link" href="images/auto-brake.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/auto-brake.png" alt="Kondisi auto brake pada simulator"></a><div class="missing">Tambahkan screenshot auto brake.<br><code>images/auto-brake.png</code></div><figcaption><b>Deteksi dan pengereman virtual</b><span>Indikator saat gerak tertahan dekat rintangan.</span></figcaption></figure>
-    <figure class="shot"><a class="image-link" href="images/gamepad.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/gamepad.png" alt="Terminal controller menunjukkan informasi koneksi gamepad"></a><div class="missing">Tambahkan screenshot controller.<br><code>images/gamepad.png</code></div><figcaption><b>Input gamepad</b><span>Informasi perangkat pada terminal controller.</span></figcaption></figure>
     <figure class="shot"><a class="image-link" href="images/lidar.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/lidar.png" alt="Visual sinar LiDAR pada simulator"></a><div class="missing">Jika tersedia, tambahkan gambar LiDAR.<br><code>images/lidar.png</code></div><figcaption><b>Visual sensor LiDAR</b><span>Garis sinar virtual berhenti saat mencapai rintangan.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/gamepad.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/gamepad.png" alt="Terminal controller menunjukkan informasi koneksi gamepad"></a><div class="missing">Tambahkan screenshot controller.<br><code>images/gamepad.png</code></div><figcaption><b>Input gamepad</b><span>Informasi perangkat pada terminal controller.</span></figcaption></figure>
   </div>
   <h3 style="margin-top:26px">Matriks pengujian fungsional</h3>
   <div class="table-wrap"><table><thead><tr><th>Skenario</th><th>Verifikasi yang diharapkan</th><th>Catatan hasil</th></tr></thead><tbody>
