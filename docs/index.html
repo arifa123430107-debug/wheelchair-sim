@@ -6,39 +6,123 @@
 <meta name="description" content="Dokumentasi Smart Wheelchair V5.1, simulasi kursi roda cerdas berbasis ROS 2 Lyrical.">
 <title>Smart Wheelchair · Dokumentasi ROS 2</title>
 <style>
-:root{--ink:#152b3e;--muted:#516577;--accent:#086d77;--dark:#102d40;--surface:#fff;--line:#dce6ed;--wash:#f5f8fa;--soft:#e5f4f2;--mono:"Cascadia Code","Consolas",monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);background:#f7f9fb;font:15px/1.75 "Segoe UI",Arial,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #16a7a9;outline-offset:3px}h1,h2,h3,h4{line-height:1.25;margin:0;color:var(--ink)}p{margin:0 0 1rem}ul,ol{margin-top:.55rem;padding-left:1.4rem}li+li{margin-top:.35rem}code,kbd{font-family:var(--mono)}:not(pre)>code,kbd{font-size:.87em;padding:.15em .36em;background:#e9f1f6;border-radius:4px;overflow-wrap:anywhere;color:#164b62}kbd{border:1px solid #d0dce3;font-weight:600;white-space:nowrap}
-.topbar{position:sticky;z-index:10;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:10px 28px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:750;color:var(--ink);line-height:1.2}.mark{width:35px;height:35px;border-radius:10px;background:#0d6570;position:relative;flex:none;display:grid;place-items:center;color:#fff;font-size:21px;font-weight:700}.brand small{display:block;color:#6c7c87;font-size:11px;font-weight:500;margin-top:3px}.top-actions{display:flex;align-items:center;gap:12px}.github{font-size:13px;font-weight:650;color:#3a5265;white-space:nowrap;border:1px solid #d9e3e9;padding:7px 13px;border-radius:7px}.menu-btn{display:none}
-.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr)}.sidebar{position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow:auto;border-right:1px solid var(--line);padding:28px 15px 24px 22px;background:#fbfcfd}.nav-heading{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#667985;font-weight:750;padding:0 10px;margin:20px 0 6px}.nav-heading:first-child{margin-top:0}.nav-link{display:block;padding:8px 10px;margin:2px 0;border-radius:6px;line-height:1.3;font-size:13px;font-weight:550;color:#405769;transition:background .15s}.nav-link:hover{background:#eef4f6;text-decoration:none}.nav-link.active{background:#dbefed;color:#12676c;font-weight:750}.search{display:flex;align-items:center;border:1px solid #d6e0e8;background:#fff;border-radius:7px;padding:6px 9px;margin-bottom:20px;gap:8px}.search span{font-size:18px;color:#738795;line-height:1}.search input{min-width:0;width:100%;border:0;outline:0;padding:1px 0;background:transparent;color:var(--ink);font-size:13px}.search:focus-within{outline:2px solid #86c6c7}.search input:focus-visible{outline:none}.search-note{display:none;font-size:12px;color:var(--muted);padding:6px 10px}.sidebar-note{font-size:12px;color:#667985;margin:24px 10px 0;border-top:1px solid var(--line);padding-top:15px;line-height:1.5}
-main{min-width:0;padding:29px 44px 70px}.content{max-width:1060px;margin:0 auto}.hero{overflow:hidden;position:relative;border-radius:17px;background:linear-gradient(135deg,#0c2c40 0%,#105363 100%);color:#f7fcff;padding:42px 40px 34px;display:grid;gap:24px;grid-template-columns:minmax(0,1.25fr) minmax(230px,.8fr);align-items:center}.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(to left,#000,transparent)}.hero>*{z-index:1;position:relative}.eyebrow{font-size:12px;color:#a8deda;letter-spacing:.11em;font-weight:700;text-transform:uppercase;margin-bottom:10px}.hero h1{font-size:clamp(33px,4vw,50px);letter-spacing:-.035em;color:white;margin-bottom:14px}.hero h1 span{font-weight:350;color:#a4dad5}.hero p{font-size:15px;color:#d5e9ed;line-height:1.75;max-width:570px}.hero-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.btn{border:0;padding:10px 15px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;line-height:1.4}.btn:hover{text-decoration:none;filter:brightness(1.06)}.btn-primary{background:#d5f3ef;color:#0b4954}.btn-secondary{color:#ecf8fa;border:1px solid #7ba7ae;background:#ffffff0b}.flow-mini{border:1px solid #66949f;border-radius:13px;padding:18px;background:#102f3f70;display:grid;gap:8px}.flow-mini .flowbox{padding:10px 12px;border:1px solid #5c929b;background:#214c57;color:#f1fbfb;border-radius:7px;font-size:13px;font-weight:650}.flow-mini .flowbox small{display:block;color:#b9dcdf;font-size:11px;font-weight:500}.flow-mini .join{font-family:var(--mono);font-size:11px;color:#a7e9da;margin-left:8px;display:flex;align-items:center;gap:8px}.join:before{content:"↓";font:20px/1 "Segoe UI",sans-serif;color:#b1e3d8}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 30px}.stat{background:var(--surface);padding:14px 16px;border:1px solid var(--line);border-radius:10px}.stat b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.03em;color:#126c76}.stat span{font-size:12px;color:#5d6e7b;font-weight:600}
-section{margin:0 0 45px;scroll-margin-top:90px}section>h2{font-size:28px;font-weight:750;letter-spacing:-.025em;margin-bottom:8px}section>.lead{color:var(--muted);margin-bottom:18px;max-width:780px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:12px 0}.panel h3{font-size:19px;margin-bottom:10px}.panel h4{font-size:16px;margin-bottom:8px}.panel p:last-child,.panel ul:last-child{margin-bottom:0}.grid2,.grid3{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);background:#fff;padding:19px;border-radius:11px;min-width:0}.card h3{font-size:17px;margin-bottom:7px}.card p{color:var(--muted);font-size:14px;margin:0;line-height:1.65}.card .feature{display:block;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--soft);color:#0a6975;margin-bottom:12px;font-size:14px;font-weight:750}.group-card{display:flex;align-items:flex-start;gap:13px}.avatar{width:44px;height:44px;border-radius:9px;background:var(--soft);color:#0c6b77;display:grid;place-items:center;font-weight:750;flex:none}.editable{color:#715514;background:#fff6da;border-radius:4px;padding:2px 5px}
-.callout{display:flex;gap:10px;align-items:flex-start;padding:14px 17px;border:1px solid #a7d6d3;border-left:4px solid #208892;border-radius:8px;background:#eaf6f5;color:#235361;margin:14px 0;font-size:14px}.callout strong{color:#155662}.callout.warn{background:#fff8e9;border-color:#ecd4a1;border-left-color:#c28a2b;color:#73531b}.callout.warn strong{color:#73531b}.callout p{margin:0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55;table-layout:auto}th{background:#eaf2f5;color:#234557;text-align:left;font-weight:750}th,td{padding:12px 15px;vertical-align:top;overflow-wrap:anywhere}tr+tr td,tbody tr:first-child td{border-top:1px solid #e6edf2}tbody tr:nth-child(even){background:#f9fbfc}td:first-child{font-weight:600}.topic-table td:first-child{min-width:155px}.topic-table td:nth-child(2){min-width:170px}.status{font-size:11px;border-radius:99px;padding:4px 8px;white-space:nowrap;font-weight:700;display:inline-block;background:#e3f3eb;color:#16643e}.status.partial{background:#fff2d9;color:#79540f}.status.expect{background:#eaf1fa;color:#405f86}
-.flow{display:grid;grid-template-columns:1fr 28px 1.05fr 28px 1.05fr 28px 1fr;align-items:stretch;gap:3px;padding:20px}.flow-node{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;border:1px solid #bfd5dd;background:#f1f8f9;border-radius:9px;padding:13px 11px;font-size:13px;line-height:1.4}.flow-node b{font-size:14px;color:#0b6470;overflow-wrap:anywhere}.flow-node small{font-size:11px;color:#526a76}.flow-node code{font-size:11px;line-height:1.45;background:#e1eff1}.flow-arrow{display:grid;place-items:center;color:#24838a;font-size:23px}.outputs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;align-items:center}.outputs code{font-size:12px;line-height:1.6}.outputs .out-label{font-size:13px;color:#486174;font-weight:650;margin-right:4px}.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.spec div{border:1px solid var(--line);border-radius:8px;padding:12px;background:white;font-size:12px;color:var(--muted)}.spec b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
-.steps{counter-reset:step;display:grid;gap:12px;margin:18px 0}.step{background:#fff;border:1px solid var(--line);border-radius:11px;padding:20px 20px 20px 64px;position:relative;min-width:0}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:18px;top:20px;width:32px;height:32px;display:grid;place-items:center;background:#dceeed;color:#086877;border-radius:7px;font-size:12px;font-weight:800}.step h3{font-size:18px;margin:0 0 8px}.step p{font-size:14px}.step p:last-child{margin-bottom:0}.codeblock{position:relative;margin:12px 0 15px;background:#142a3c;color:#d8ebed;border:1px solid #324a58;border-radius:9px;overflow:hidden}.codebar{display:flex;justify-content:space-between;align-items:center;background:#1b3448;border-bottom:1px solid #42596b;padding:6px 10px;font-size:11px;color:#aec6d1;gap:10px}.copy{color:#d6eee9;background:#224956;border:1px solid #527e83;border-radius:5px;font-size:11px;font-weight:650;padding:4px 9px;line-height:1.2}.copy:hover{background:#326272}pre{margin:0;padding:14px 16px;overflow:auto;line-height:1.65;font-size:12.5px;font-family:var(--mono);tab-size:4}pre code{font:inherit;color:inherit}
-.timeline{border-left:2px solid #b9d9db;margin:15px 0 4px 11px;padding:0 0 0 22px;display:grid;gap:13px}.milestone{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 16px}.milestone:before{content:"";position:absolute;top:16px;left:-30px;width:12px;height:12px;border-radius:50%;background:#1b8a92;border:3px solid #dcefee}.milestone b{color:#0b6770}.milestone p{margin:4px 0 0;color:var(--muted);font-size:14px}.milestone:last-child{border-color:#95c7c8;background:#f0f9f8}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shot{margin:0;overflow:hidden;border-radius:11px;border:1px solid var(--line);background:#fff}.shot.full{grid-column:1/-1}.shot img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;background:#edf1f3}.shot [hidden]{display:none!important}.shot figcaption{padding:13px 16px;border-top:1px solid var(--line);line-height:1.55}.shot figcaption b{display:block;color:#234151;font-size:14px}.shot figcaption span{color:var(--muted);font-size:12px}.missing{min-height:155px;display:grid;place-items:center;text-align:center;padding:18px;background:repeating-linear-gradient(135deg,#f4f7f9,#f4f7f9 10px,#f9fbfc 10px,#f9fbfc 20px);font-size:13px;color:#677c88}.missing code{display:inline-block;margin-top:8px}
-details{border:1px solid var(--line);background:#fff;border-radius:9px;margin:10px 0}summary{padding:14px 18px;cursor:pointer;color:#234557;font-weight:700;line-height:1.4}details[open] summary{border-bottom:1px solid var(--line);background:#f1f7f8;border-radius:9px 9px 0 0}.detail-body{padding:15px 18px;font-size:14px}.detail-body p:last-child{margin-bottom:0}.references li{margin:8px 0;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);padding:23px 0 0;color:#687c87;font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}.footer a{font-weight:600}
-@media(max-width:1120px){main{padding:24px}.layout{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding-left:12px}.hero{padding:32px 27px}.flow{padding:13px;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr}.flow-node{padding:11px 8px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:850px){.layout{display:block}.sidebar{position:fixed;display:none;z-index:9;left:0;top:66px;bottom:0;height:auto;width:min(300px,90vw);box-shadow:10px 0 25px #102d4022}.sidebar.open{display:block}.topbar{padding:10px 16px}.menu-btn{display:block;background:#f0f6f7;border:1px solid #cddce1;color:var(--ink);border-radius:7px;padding:6px 9px;font-size:13px}.top-actions{gap:7px}.github{padding:6px 9px}.hero{grid-template-columns:1fr}.flow-mini{grid-template-columns:1fr;max-width:450px}.flow{grid-template-columns:1fr;gap:7px}.flow .flow-arrow{rotate:90deg;height:20px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){main{padding:16px 12px 40px}.hero{padding:27px 20px;gap:13px;border-radius:12px}.hero h1{font-size:36px}.hero p{font-size:14px}.topbar{padding:9px 12px;gap:5px}.brand small{font-size:10px}.brand{font-size:13px;gap:6px}.mark{width:30px;height:30px;font-size:18px}.top-actions{gap:5px}.github{font-size:11px}.menu-btn{font-size:11px}.grid2,.grid3,.gallery{grid-template-columns:1fr}.stat{padding:12px}.stat b{font-size:22px}section>h2{font-size:25px}.panel{padding:16px}.step{padding:17px 12px 16px 49px}.step:before{left:11px;top:17px;width:28px;height:28px}.step h3{font-size:17px}.flow{grid-template-columns:1fr;gap:8px}.flow .flow-arrow{display:grid!important;rotate:90deg;height:20px}.flow>*{grid-column:auto!important}.flow{padding:14px}.spec{grid-template-columns:1fr 1fr}th,td{padding:10px}.footer{display:block}}
+:root {
+  --ink:#182b3d;
+  --muted:#475565;
+  --subtle:#697483;
+  --paper:#fbf9f5;
+  --surface:#fff;
+  --line:#d7dbe0;
+  --dark:#142b3e;
+  --dark-2:#244359;
+  --accent:#a63b1c;
+  --signal:#ffb45e;
+  --mono:"Cascadia Code",Consolas,monospace;
+  --bar:68px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "Segoe UI",Arial,sans-serif}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#7e2814}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d87132;outline-offset:3px}
+h1,h2,h3,h4{line-height:1.23;margin:0;color:var(--ink);font-weight:600}
+p{margin:0 0 16px}ul,ol{margin-top:8px;padding-left:24px}li+li{margin-top:6px}
+code,kbd{font-family:var(--mono)}
+:not(pre)>code,kbd{font-size:.85em;padding:2px 5px;background:#e9ebee;border-radius:3px;overflow-wrap:anywhere;color:#24384e}
+kbd{border:1px solid #c6cbd1;border-bottom:2px solid #b4bac3;font-weight:600;white-space:nowrap}
+.topbar{position:sticky;z-index:20;top:0;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1220px;margin:0 auto;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:28px;padding:0 28px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:700;line-height:1.2;flex:none}.brand:hover{color:var(--ink)}
+.mark{width:36px;height:36px;border-radius:7px;background:var(--dark);color:var(--signal);display:grid;place-items:center;flex:none;font-family:var(--mono);font-size:17px;font-weight:600}
+.brand small{display:block;color:var(--subtle);font-size:11px;font-weight:400;margin-top:4px}
+.primary-nav{display:flex;align-items:center;gap:24px;margin-left:auto;white-space:nowrap}
+.top-link{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;padding:23px 0 22px;border-bottom:2px solid transparent}.top-link:hover,.top-link.active{color:var(--accent);border-bottom-color:var(--accent)}
+.top-actions{display:flex;align-items:center;gap:9px;flex:none}.github,.menu-btn{font:600 12px/1.4 "Segoe UI",Arial,sans-serif;white-space:nowrap;padding:9px 13px;border:1px solid #aab2ba;border-radius:5px;text-decoration:none}.github{color:#fff;background:var(--dark);border-color:var(--dark)}.github:hover{background:var(--dark-2);color:#fff}.menu-btn{display:block;background:#fff;color:var(--ink)}.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:#f0f2f3}
+.layout{display:block;min-height:calc(100vh - var(--bar))}
+.sidebar{display:none;position:fixed;z-index:19;right:max(16px,calc((100vw - 1164px) / 2));top:calc(var(--bar) + 10px);width:min(330px,calc(100vw - 32px));max-height:calc(100vh - var(--bar) - 26px);max-height:calc(100dvh - var(--bar) - 26px);overflow:auto;background:#fff;border:1px solid #adb9c5;box-shadow:0 10px 40px #17233126;padding:18px;border-radius:7px;scrollbar-color:#9aa9b5 #fff}.sidebar.open{display:block}
+.nav-heading{font-size:11px;letter-spacing:.075em;text-transform:uppercase;color:var(--subtle);font-weight:700;padding:0 12px;margin:22px 0 6px}.nav-heading:first-child{margin-top:0}
+.nav-link{display:block;min-height:33px;padding:8px 10px;margin:2px 0;color:var(--ink);text-decoration:none;border-left:3px solid transparent;border-radius:2px;font-size:13px;line-height:1.35;transition:background .12s,color .12s}.nav-link:hover{color:var(--accent);background:#f7f4ef}.nav-link.active{background:#f4ece4;border-left-color:var(--accent);color:var(--accent);font-weight:650}
+.search{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-bottom:18px;background:#f5f5f4;border:1px solid #b8c0c6;border-radius:4px}.search span{color:var(--muted);line-height:1;font-size:19px}.search input{min-width:0;width:100%;background:transparent;color:var(--ink);border:0;outline:0;font-size:13px;padding:0}.search input::placeholder{color:#616f79}.search:focus-within{outline:2px solid var(--accent)}.search input:focus-visible{outline:none}.search-note{display:none;font-size:12px;color:var(--muted);padding:8px 12px}.sidebar-note{border-top:1px solid var(--line);padding:16px 12px 0;margin:20px 0 0;font-size:12px;line-height:1.55;color:var(--subtle)}
+main{min-width:0;padding:0 0 64px}.content{max-width:1160px;margin:0 auto;padding:0 28px}
+.hero-shell{background:var(--dark);color:#fff;border-bottom:4px solid var(--signal)}
+.hero{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);align-items:center;gap:58px;padding:64px 28px 60px}
+.hero h1{font:700 clamp(43px,5vw,68px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:#fff;margin:14px 0 20px}.hero h1 span{color:var(--signal);font-style:italic;font-weight:400}
+.eyebrow{font:600 12px/1.5 var(--mono);color:#ffca89;margin:0;letter-spacing:.025em}
+.hero p{font-size:16px;line-height:1.72;color:#d7e3eb;max-width:510px}
+.tech-stack{display:flex;flex-wrap:wrap;gap:7px 18px;list-style:none;padding:0;margin:22px 0;color:#d7e3eb;font-size:12px}.tech-stack li{margin:0;display:flex;gap:8px;align-items:center}.tech-stack li::before{content:"";width:5px;height:5px;background:var(--signal);display:block;flex:none;border-radius:50%}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.btn{border:1px solid transparent;border-radius:5px;padding:12px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:650;font-size:14px;line-height:1.35;transition:background .12s}
+.btn:hover{text-decoration:none}.btn-primary{background:var(--signal);color:#192c3f}.btn-primary:hover{background:#ffd295;color:#192c3f}.btn-secondary{background:transparent;border-color:#a5b6c5;color:#f3f6f8}.btn-secondary:hover{background:#28465d;color:#fff}
+.campus-drawing{margin:0;min-width:0;background:#213a4f;color:#f3f7fa;border:1px solid #496277;padding:14px;border-radius:8px;box-shadow:0 16px 32px #04152044}.campus-drawing [hidden]{display:none!important}.map-photo{display:block}.map-photo img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#132130;border-radius:3px}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:#cedbe5}.map-top b{font-weight:600;color:#fff}.map-top small{font:11px/1.4 var(--mono);color:#a9bbc9}
+.campus-drawing canvas{display:block;width:100%;height:auto;aspect-ratio:1000/620;max-width:100%;background:#132130;border:1px solid #435568}
+.map-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0 0;font-size:10px;color:#c1cfda;line-height:1.35}.map-legend span{display:flex;align-items:center;gap:6px}.legend-dot{width:7px;height:7px;display:inline-block;background:var(--signal);border-radius:1px}.legend-dot.people{background:#b7a2db}.legend-dot.ray{background:#55d9b0}
+.campus-drawing figcaption{margin-top:8px;padding-top:8px;border-top:1px solid #405163;font-size:11px;color:#aebdca;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1104px;margin:0 auto;border-bottom:1px solid #bcc4ca}
+.stat{padding:23px 26px 24px;border-right:1px solid var(--line);min-width:0}.stat:first-child{padding-left:0}.stat:last-child{border-right:0}.stat b{display:block;font:600 clamp(25px,2.8vw,36px)/1.12 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.stat span{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:8px}
+section{margin:0 0 56px;scroll-margin-top:18px}.content section{border-top:1px solid #c6cbd0;padding-top:36px}.content section:first-child{border-top:0;padding-top:42px}
+section>h2{font:700 34px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:0 0 14px}section>.lead{color:var(--muted);margin-bottom:20px;max-width:880px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:5px;padding:24px;margin:16px 0;min-width:0}#pendahuluan>.panel{background:none;border:0;padding:0;margin:18px 0}.panel h3{font-size:19px;margin-bottom:12px}.panel h4{font-size:16px;margin-bottom:8px}.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+.grid2,.grid3{display:grid;gap:16px;align-items:stretch}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;min-width:0}.card h3{font-size:17px;margin-bottom:8px}.card p{color:var(--muted);font-size:14px;line-height:1.68;margin:0}
+#fitur .grid3{gap:0 36px;border-top:1px solid #b6bdc5}#fitur .card{border:0;border-radius:0;padding:20px 0;background:transparent;border-bottom:1px solid var(--line)}
+#fitur .card h3{color:var(--ink);font-size:17px}#fitur .card p{font-size:14px}
+.group-card{display:flex;align-items:flex-start;gap:12px;border-top:3px solid var(--accent);padding:22px 20px;min-height:116px}.editable{color:#774b2f;background:#fff0d7;padding:2px 4px;border-radius:2px}.team-meta{margin:18px 0 16px;color:var(--muted);font-size:14px;line-height:1.75}.team-meta strong{color:var(--ink)}
+.callout{display:flex;align-items:flex-start;gap:8px;padding:16px 20px;margin:16px 0;border:1px solid var(--line);border-left:4px solid var(--accent);background:#f4f2ee;color:var(--ink);font-size:14px;border-radius:2px}.callout strong{color:var(--ink)}.callout.warn{background:#fff1d9;border-color:#e2bf85;border-left-color:#a46525;color:#6b471a}.callout.warn strong{color:#6b471a}.callout p{margin:0}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:3px;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6;table-layout:auto}
+th{background:var(--dark-2);color:#f6f8fa;font-weight:600;text-align:left}th,td{padding:12px 16px;vertical-align:top;overflow-wrap:anywhere}tr+tr td,tbody tr:first-child td{border-top:1px solid var(--line)}tbody tr:nth-child(even){background:#f6f6f5}td:first-child{font-weight:600}.topic-table td:first-child{min-width:155px}.topic-table td:nth-child(2){min-width:170px}
+.status{display:inline-block;font-size:12px;font-weight:600;white-space:normal;line-height:1.45;color:#176143}.status:before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;background:#26845c;border-radius:1px;vertical-align:1px}.status.partial{color:#8e4c16}.status.partial:before{background:#b86c2c}.status.expect{color:#475565}.status.expect:before{background:#647589}
+.flow{display:grid;grid-template-columns:1fr 24px 1.05fr 24px 1.05fr 24px 1fr;align-items:stretch;gap:4px;padding:20px}
+.flow-node{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:16px 12px;border:1px solid #b9c6d2;border-top:3px solid #3b5269;background:#eef0f2;font-size:13px;line-height:1.4;border-radius:2px}
+.flow-node b{color:#25394e;font-size:14px;font-weight:600;overflow-wrap:anywhere}.flow-node small{color:var(--muted);font-size:11px}.flow-node code{font-size:11px;line-height:1.45;background:#dbe1e8}.flow-node:nth-of-type(3),.flow-node:nth-of-type(7){border-top-color:var(--accent)}.flow-arrow{display:grid;place-items:center;color:var(--accent);font-size:24px}
+.outputs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px}.outputs code{font-size:12px;line-height:1.6}.outputs .out-label{color:var(--muted);font-size:13px;font-weight:600;margin-right:4px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #9eaab5;border-left:1px solid var(--line)}
+.spec div{min-width:0;padding:16px;background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.spec b{display:block;font:500 17px/1.4 var(--mono);color:var(--ink);margin-bottom:4px;overflow-wrap:anywhere}
+.steps{counter-reset:step;display:grid;gap:0;margin:20px 0;border-top:1px solid #b6bec6}
+.step{background:transparent;padding:24px 0 24px 64px;position:relative;min-width:0;border-bottom:1px solid var(--line)}
+.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:24px;width:40px;height:40px;border-top:2px solid var(--accent);display:grid;place-items:center;background:#e6e5e0;color:var(--ink);font:600 15px/1 var(--mono)}
+.step h3{font-size:19px;margin:0 0 12px}.step p{font-size:14.5px}.step p:last-child{margin-bottom:0}
+.codeblock{position:relative;margin:16px 0;background:#172534;color:#e3eaf1;border:1px solid #35495b;border-radius:4px;overflow:hidden;min-width:0}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:#26384a;border-bottom:1px solid #425568;color:#c2d0dd;font:11.5px/1.4 var(--mono)}
+.copy{font:500 11px/1.2 "Segoe UI",Arial,sans-serif;padding:5px 10px;color:#f1f5f7;background:#354b5e;border:1px solid #647689;border-radius:3px;transition:background .12s}.copy:hover{background:#456177}
+pre{margin:0;padding:16px;overflow:auto;line-height:1.65;font:12.5px/1.65 var(--mono);tab-size:4;scrollbar-color:#607386 #172534}pre code{font:inherit;color:inherit}
+.timeline{border-left:2px solid #a2abb5;margin:20px 0 0 8px;padding:0 0 0 24px;display:grid;gap:0}
+.milestone{position:relative;padding:16px 0;border-bottom:1px solid var(--line);background:transparent}.milestone:before{content:"";position:absolute;top:21px;left:-31px;width:12px;height:12px;border-radius:2px;background:#6d7d8d;border:2px solid var(--paper)}
+.milestone b{font-weight:600;color:var(--ink)}.milestone p{margin:6px 0 0;color:var(--muted);font-size:14px}.milestone:last-child{border-bottom:0}.milestone:last-child:before{background:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shot{margin:0;background:white;border:1px solid #b8c1cb;border-radius:4px;overflow:hidden;min-width:0}.shot.full{grid-column:1/-1}.shot a{display:block;text-decoration:none}.shot img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;background:#edf0f2}.shot [hidden]{display:none!important}
+.shot figcaption{padding:12px 16px;border-top:1px solid var(--line);line-height:1.55}.shot figcaption b{display:block;font-weight:600;font-size:14px;color:var(--ink)}.shot figcaption span{font-size:12px;color:var(--muted)}
+.missing{min-height:152px;display:grid;place-content:center;text-align:center;gap:4px;padding:20px;background:#eeefef;color:var(--muted);font-size:13px}.missing code{display:inline-block;margin-top:6px}
+details{margin:0;background:transparent;border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{padding:16px 12px 16px 4px;cursor:pointer;color:var(--ink);font-weight:600;line-height:1.5}summary::marker{color:var(--accent)}details[open] summary{color:var(--accent)}.detail-body{padding:0 12px 20px 24px;font-size:14.5px}.detail-body p:last-child{margin-bottom:0}
+.references li{margin:8px 0;overflow-wrap:anywhere}
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px 0 0;border-top:2px solid #aeb7c0;color:var(--subtle);font-size:12px}.footer a{font-weight:600}
+@media(max-width:1100px){.primary-nav{gap:18px}.topbar-inner{gap:16px}.hero{gap:35px;padding-top:50px;padding-bottom:50px}.stats{margin:0 28px}}
+@media(max-width:980px){.primary-nav{display:none}.topbar-inner{gap:16px}.hero{gap:28px}.hero h1{font-size:clamp(40px,5vw,58px)}.flow{padding:16px;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr}.flow-node{padding:12px 8px}}
+@media(max-width:760px){.topbar-inner{padding:0 16px}.hero{grid-template-columns:1fr;gap:30px;padding:40px 22px}.hero h1{font-size:clamp(44px,8vw,62px)}.campus-drawing{max-width:640px}.content{padding:0 22px}.stats{margin:0 22px;grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.stat:nth-child(4){border-top:1px solid var(--line)}.flow{grid-template-columns:1fr;gap:8px}.flow .flow-arrow{rotate:90deg;height:20px}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#tim .grid3{grid-template-columns:1fr}}
+@media(max-width:520px){.topbar-inner{padding:0 12px;gap:8px}.brand{font-size:13px;gap:8px}.brand small{font-size:10px}.mark{width:30px;height:30px;font-size:14px}.github,.menu-btn{font-size:11px;padding:7px 8px}.top-actions{gap:6px}.hero{padding:34px 16px 30px}.hero h1{font-size:43px;margin:12px 0 16px}.hero p{font-size:15px}.hero-links{margin-top:16px;gap:8px}.btn{padding:10px 12px;font-size:12px}.campus-drawing{padding:10px}.map-top{font-size:11px;margin-bottom:8px}.map-top small{font-size:10px}.map-legend{gap:8px}.content{padding:0 16px}.stats{margin:0 16px}.grid2,.grid3,.gallery{grid-template-columns:1fr}#fitur .grid3{gap:0}.stat{padding:16px}.stat b{font-size:25px}section>h2{font-size:28px}.content section{padding-top:26px;margin-bottom:38px}.panel{padding:16px}.step{padding:20px 0 20px 40px}.step:before{width:28px;height:32px;top:20px}.step h3{font-size:17px}.step p{font-size:14px}.flow{padding:12px}.spec div{padding:12px}.spec b{font-size:15px}th,td{padding:10px}.footer{display:block}}
+@media(max-width:350px){.brand small{display:none}.brand{font-size:12px}.topbar-inner{padding:0 8px;gap:6px}.top-actions{gap:5px}.mark{width:27px;height:27px}.hero h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<!-- Visual design refinement informed by Unslop (Damir Sokolovsky), https://github.com/heydamir/unslop (CC BY 4.0); original implementation for this project. -->
+<noscript><style>.sidebar{display:block;position:relative;top:auto;right:auto;width:auto;max-height:none;box-shadow:none;margin:16px}.menu-btn{display:none}</style></noscript>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar"><div class="topbar-inner">
   <a class="brand" href="#beranda"><span class="mark" aria-hidden="true">W+</span><span>Smart Wheelchair<small>Dokumentasi proyek ROS 2</small></span></a>
-  <div class="top-actions"><button id="menu" class="menu-btn" aria-expanded="false" aria-controls="sidebar">☰ Menu</button><a class="github" href="https://github.com/arifa123430107-debug/wheelchair-sim">GitHub ↗</a></div>
-</header>
+  <nav class="primary-nav" aria-label="Navigasi utama"><a class="top-link" href="#tim">Tim</a><a class="top-link" href="#fitur">Fitur</a><a class="top-link" href="#arsitektur">Arsitektur</a><a class="top-link" href="#instalasi">Instalasi</a><a class="top-link" href="#pengujian">Pengujian</a><a class="top-link" href="#troubleshooting">Kendala</a></nav>
+  <div class="top-actions"><button id="menu" type="button" class="menu-btn" aria-expanded="false" aria-controls="sidebar">Daftar isi ▾</button><a class="github" href="https://github.com/arifa123430107-debug/wheelchair-sim" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</div></header>
 <div class="layout">
 <aside id="sidebar" class="sidebar">
   <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Cari bagian dokumentasi" placeholder="Cari bagian…"></div><p id="search-empty" class="search-note">Tidak ada bagian yang cocok.</p>
   <nav aria-label="Navigasi dokumentasi">
     <div class="nav-heading">Proyek</div>
     <a class="nav-link active" href="#beranda">Beranda</a>
-    <a class="nav-link" href="#pendahuluan">Pendahuluan</a>
     <a class="nav-link" href="#tim">Profil tim</a>
+    <a class="nav-link" href="#pendahuluan">Pendahuluan</a>
     <a class="nav-link" href="#fitur">Fitur sistem</a>
     <a class="nav-link" href="#arsitektur">Arsitektur &amp; algoritma</a>
     <div class="nav-heading">Panduan</div>
@@ -55,37 +139,40 @@ details{border:1px solid var(--line);background:#fff;border-radius:9px;margin:10
   </nav>
   <p class="sidebar-note">V5.1 · 30 Desember 2026<br>Prototipe simulasi virtual untuk pembelajaran.</p>
 </aside>
-<main><div class="content">
+<main>
 <section id="beranda" aria-label="Beranda" style="margin-bottom:0">
-  <div class="hero">
+  <div class="hero-shell"><div class="hero">
     <div><div class="eyebrow">ROS 2 Lyrical · Python · V5.1</div>
       <h1>Smart<br>Wheelchair <span>Sim</span></h1>
       <p>Simulasi kursi roda cerdas berbasis ROS 2 dengan kontrol keyboard dan gamepad, sensor virtual, serta pengereman otomatis di lingkungan kampus 2D.</p>
+      <ul class="tech-stack" aria-label="Teknologi proyek"><li>Python</li><li>Tkinter</li><li>ROS 2</li><li>LiDAR virtual</li></ul>
       <div class="hero-links"><a class="btn btn-primary" href="#instalasi">Mulai instalasi ↓</a><a class="btn btn-secondary" href="#pengujian">Lihat pengujian</a></div>
     </div>
-    <div class="flow-mini" aria-label="Alur singkat sistem">
-      <div class="flowbox">Keyboard / gamepad<small>Input pengguna</small></div>
-      <div class="join">Input analog dan tombol</div>
-      <div class="flowbox">ROS 2 Controller<small>Publisher</small></div>
-      <div class="join">/cmd_vel · /speed_level</div>
-      <div class="flowbox">Smart Campus Simulator<small>Tampilan, sensor dan alarm</small></div>
-    </div>
-  </div>
+    <figure class="campus-drawing">
+      <div id="map-original"><div class="map-top"><b>Smart Campus</b><small>Denah 2D · 360° LiDAR</small></div>
+      <canvas id="campus-map" width="1000" height="620" role="img" aria-label="Skema denah kampus berdasarkan geometri V5.1 dengan kelas, perpustakaan, lift, lorong, lobby, taman, parkiran, posisi awal kursi roda dan enam pejalan kaki.">Skema denah: kelas, perpustakaan, lift, lobby, taman dan parkiran.</canvas>
+      <div class="map-legend"><span><i class="legend-dot"></i>Kursi roda</span><span><i class="legend-dot ray"></i>Sinar LiDAR</span><span><i class="legend-dot people"></i>Pejalan kaki</span></div>
+      </div>
+      <a id="map-photo" class="map-photo" href="images/simulator.png" target="_blank" rel="noopener noreferrer" hidden><img id="hero-screenshot" alt="Tampilan asli Smart Campus V5.1 dan dashboard simulator"></a>
+      <figcaption id="map-caption">Skema posisi awal berdasarkan geometri simulator V5.1, dirender ulang sebagai ilustrasi dokumentasi.</figcaption>
+    </figure>
+  </div></div>
   <div class="stats"><div class="stat"><b>2</b><span>Node utama</span></div><div class="stat"><b>7</b><span>Topic proyek</span></div><div class="stat"><b>360°</b><span>LiDAR virtual</span></div><div class="stat"><b>6</b><span>Pejalan kaki virtual</span></div></div>
+</section>
+<div class="content">
+<section id="tim">
+  <h2>Tim pengembang</h2>
+  <!-- EDIT DI SINI: ganti teks dalam tanda kurung siku untuk ketiga anggota. -->
+  <p class="team-meta"><strong>Program studi:</strong> <span class="editable">[Program studi]</span> · <span class="editable">[Universitas]</span><br><strong>Mata kuliah:</strong> <span class="editable">[Nama mata kuliah]</span></p>
+  <div class="grid3">
+    <div class="card group-card"><div><h3><span class="editable">[Nama anggota 1]</span></h3><p>[Kontribusi anggota 1]</p></div></div>
+    <div class="card group-card"><div><h3><span class="editable">[Nama anggota 2]</span></h3><p>[Kontribusi anggota 2]</p></div></div>
+    <div class="card group-card"><div><h3><span class="editable">[Nama anggota 3]</span></h3><p>[Kontribusi anggota 3]</p></div></div>
+  </div>
 </section>
 <section id="pendahuluan">
   <h2>Pendahuluan</h2><p class="lead">Teknologi asistif dapat mendukung mobilitas pengguna melalui antarmuka kontrol yang mudah digunakan dan pemantauan lingkungan.</p>
   <div class="panel"><h3>Latar belakang dan tujuan</h3><p>Di ruang publik seperti kampus, pengguna kursi roda berhadapan dengan koridor, furnitur, pintu, kendaraan dan orang yang bergerak. Proyek ini memodelkan lingkungan tersebut agar mekanisme kontrol serta deteksi rintangan dapat dipelajari secara virtual.</p><p>Tujuannya adalah menerapkan komunikasi publisher–subscriber pada ROS 2, memetakan input keyboard dan gamepad ke perintah gerak, membuat sensor LiDAR dan ultrasonik virtual, serta menguji respons sistem terhadap rintangan. Pengguna dapat melihat posisi, orientasi, kecepatan, jarak sensor dan kondisi peringatan pada dashboard.</p><div class="callout"><p><strong>Ruang lingkup:</strong> seluruh gerak, sensor dan pengereman terjadi dalam simulasi. Proyek ini tidak mengontrol motor kursi roda nyata dan belum divalidasi sebagai perangkat medis.</p></div></div>
-</section>
-<section id="tim">
-  <h2>Profil tim</h2><p class="lead">Identitas dan pembagian kontribusi anggota proyek.</p>
-  <!-- EDIT DI SINI: ganti teks dalam tanda kurung siku. Tambah/hapus kartu anggota sesuai kebutuhan. -->
-  <div class="panel"><dl style="display:grid;grid-template-columns:minmax(100px,160px) 1fr;gap:6px 12px;margin:0">
-    <dt style="font-weight:700">Mata kuliah</dt><dd style="margin:0"><span class="editable">[Nama mata kuliah]</span></dd>
-    <dt style="font-weight:700">Program studi</dt><dd style="margin:0"><span class="editable">[Program studi]</span></dd>
-    <dt style="font-weight:700">Universitas</dt><dd style="margin:0"><span class="editable">[Universitas]</span></dd>
-  </dl></div>
-  <div class="grid2"><div class="card group-card"><div><h3><span class="editable">[Nama anggota 1]</span></h3><p>[Kontribusi anggota 1]</p></div></div><div class="card group-card"><div><h3><span class="editable">[Nama anggota 2]</span></h3><p>[Kontribusi anggota 2]</p></div></div></div>
 </section>
 <section id="fitur">
   <h2>Fitur sistem</h2><p class="lead">Komponen utama yang diimplementasikan pada versi V5.1.</p>
@@ -128,9 +215,9 @@ details{border:1px solid var(--line);background:#fff;border-radius:9px;margin:10
   <h2>Instalasi ROS 2 di Windows</h2><p class="lead">Konfigurasi proyek: Windows 11, ROS 2 Lyrical Luth, Python dan Pixi. Semua contoh menggunakan Command Prompt (CMD).</p>
   <div class="grid2"><div class="card"><h3>Perangkat keras</h3><ul><li>Laptop/PC Windows 11</li><li>Keyboard</li><li>Gamepad opsional (pengujian Daxa kompatibel Xbox)</li><li>Monitor serta speaker laptop untuk output virtual</li></ul></div><div class="card"><h3>Perangkat lunak</h3><ul><li>ROS 2 Lyrical Luth dan Pixi</li><li>Python, rclpy, Tkinter, colcon</li><li>Git dan editor teks</li><li>RQT Graph; pygame-ce/pygame opsional untuk dukungan SDL</li></ul></div></div>
   <div class="steps">
-    <div class="step"><h3>Instal Pixi dan unduh ROS 2</h3><p>Ikuti panduan <a href="https://pixi.sh/latest/">instalasi Pixi</a> dan unduh paket biner Windows amd64 untuk Lyrical dari <a href="https://github.com/ros2/ros2/releases">rilis resmi ROS 2</a>. Ekstrak ke jalur pendek, misalnya <code>C:\dev\lyrical</code>. Folder tersebut harus berisi file konfigurasi Pixi serta script setup ROS. Buka kembali CMD setelah Pixi terinstal.</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev\lyrical
+    <div class="step"><h3>Instal Pixi dan unduh ROS 2</h3><p>Ikuti panduan <a href="https://pixi.sh/latest/" target="_blank" rel="noopener noreferrer">instalasi Pixi</a> dan unduh paket biner Windows amd64 untuk Lyrical dari <a href="https://github.com/ros2/ros2/releases" target="_blank" rel="noopener noreferrer">rilis resmi ROS 2</a>. Ekstrak ke jalur pendek, misalnya <code>C:\dev\lyrical</code>. Folder tersebut harus berisi file konfigurasi Pixi serta script setup ROS. Buka kembali CMD setelah Pixi terinstal.</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev\lyrical
 pixi --version
-pixi install</code></pre></div><p>Jika paket rilis menyediakan <code>preinstall_setup_windows.py</code>, jalankan setup pra-instalasi sesuai panduan distribusi sebelum mengaktifkan ROS 2.</p><div class="codeblock"><div class="codebar">CMD · jika script tersedia</div><pre><code>pixi run python preinstall_setup_windows.py</code></pre></div><p>Rujukan instalasi: <a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html">panduan ROS 2 Lyrical</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html">salinan dokumentasi</a>. Langkah dapat berbeda menurut versi paket biner.</p></div>
+pixi install</code></pre></div><p>Jika paket rilis menyediakan <code>preinstall_setup_windows.py</code>, jalankan setup pra-instalasi sesuai panduan distribusi sebelum mengaktifkan ROS 2.</p><div class="codeblock"><div class="codebar">CMD · jika script tersedia</div><pre><code>pixi run python preinstall_setup_windows.py</code></pre></div><p>Rujukan instalasi: <a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html" target="_blank" rel="noopener noreferrer">panduan ROS 2 Lyrical</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html" target="_blank" rel="noopener noreferrer">salinan dokumentasi</a>. Langkah dapat berbeda menurut versi paket biner.</p></div>
     <div class="step"><h3>Aktifkan environment</h3><p>Di folder instalasi, jalankan Pixi. Setelah prompt berubah menjadi <code>(pixi_ros2_lyrical)</code> atau nama environment yang sesuai, lanjutkan aktivasi ROS.</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>cd /d C:\dev\lyrical
 pixi shell</code></pre></div><div class="codeblock"><div class="codebar">CMD · setelah Pixi aktif</div><pre><code>call local_setup.bat
 ros2 --help
@@ -173,7 +260,7 @@ ros2 pkg create smart_wheelchair --build-type ament_python --dependencies rclpy 
         test_mypy.py
         test_pep257.py
         test_xmllint.py</code></pre></div>
-    <figure class="shot"><a class="image-link" href="images/package-tree.png" hidden><img data-src="images/package-tree.png" alt="Screenshot perintah tree package Smart Wheelchair"></a><div class="missing">Screenshot struktur package belum tersedia.<br><code>images/package-tree.png</code></div><figcaption><b>Struktur folder package</b><span>Screenshot asli keluaran perintah tree diperlukan untuk melengkapi bukti dokumentasi.</span></figcaption></figure></div>
+    <figure class="shot"><a class="image-link" href="images/package-tree.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/package-tree.png" alt="Screenshot perintah tree package Smart Wheelchair"></a><div class="missing">Screenshot struktur package belum tersedia.<br><code>images/package-tree.png</code></div><figcaption><b>Struktur folder package</b><span>Screenshot asli keluaran perintah tree diperlukan untuk melengkapi bukti dokumentasi.</span></figcaption></figure></div>
     <div class="step"><h3>Build dan source overlay</h3><p>Setelah Pixi dan ROS 2 aktif, pindah ke root workspace. Pastikan aplikasi lama tidak sedang berjalan saat rebuild.</p><div class="codeblock"><div class="codebar">CMD · environment ROS aktif</div><pre><code>cd /d C:\dev\ros2_ws
 colcon build --packages-select smart_wheelchair
 call install\local_setup.bat
@@ -217,16 +304,16 @@ ros2 topic echo /ultrasonic/front --once</code></pre></div><p>Hentikan perintah 
 <section id="pengujian">
   <h2>Hasil pengujian</h2><p class="lead">Bukti yang tersedia dari pengembangan proyek dan skenario untuk mengulangi uji versi final.</p>
   <div class="panel"><h3>RQT Graph asli</h3><p>Jalankan kedua node, buka terminal ketiga yang telah diaktifkan, kemudian jalankan:</p><div class="codeblock"><div class="codebar">CMD</div><pre><code>ros2 run rqt_graph rqt_graph</code></pre></div><p>Pilih <strong>Nodes/Topics (all)</strong>, nonaktifkan filter Dead sinks dan Leaf topics, lalu Refresh. Hal ini menampilkan dua node proyek, dua topic dari controller, dan lima topic sensor yang dipublikasikan simulator.</p>
-    <figure class="shot full"><a class="image-link" href="images/rqt-graph.webp"><img src="images/rqt-graph.webp" alt="Screenshot RQT Graph memperlihatkan wheelchair_controller, cmd_vel, speed_level, wheelchair_simulator, scan dan empat topic ultrasonic"></a><figcaption><b>RQT Graph Smart Wheelchair</b><span>Bukti asli dari proses pengujian node. Klik gambar untuk melihat ukuran penuh.</span></figcaption></figure>
+    <figure class="shot full"><a class="image-link" href="images/rqt-graph.webp" target="_blank" rel="noopener noreferrer"><img src="images/rqt-graph.webp" alt="Screenshot RQT Graph memperlihatkan wheelchair_controller, cmd_vel, speed_level, wheelchair_simulator, scan dan empat topic ultrasonic"></a><figcaption><b>RQT Graph Smart Wheelchair</b><span>Bukti asli dari proses pengujian node. Klik gambar untuk melihat ukuran penuh.</span></figcaption></figure>
     <p style="margin-top:12px">Graph membuktikan hubungan publisher–subscriber dan publikasi topic. Ia belum membuktikan setiap data sensor benar atau setiap fitur bekerja pada semua perangkat; pengujian fungsional tetap diperlukan.</p>
   </div>
   <div class="panel"><h3>Pengamatan pembacaan LiDAR</h3><div class="spec"><div><b>360</b>Sampel per scan menurut konfigurasi</div><div><b>0,01745 rad</b>Resolusi sudut pada echo terdahulu</div><div><b>≈10 Hz</b>Laju teramati pada uji sebelum V5.1</div></div><p style="margin-top:12px">Pada pengujian terdahulu, <code>ros2 topic echo /scan --once</code> menampilkan frame <code>laser_frame</code>, range minimum sekitar 0,02 m, maksimum 3,0 m, serta nilai jarak dan <code>.inf</code>. Laju dari <code>ros2 topic hz /scan</code> berada mendekati 10 Hz setelah beberapa sampel. Angka tersebut adalah observasi pada tahap pengembangan, bukan benchmark V5.1 yang diulang.</p></div>
   <h3 style="margin:24px 0 12px">Galeri bukti simulasi</h3>
   <div class="gallery">
-    <figure class="shot full"><a class="image-link" href="images/simulator.png" hidden><img data-src="images/simulator.png" alt="Tampilan simulator Smart Campus dengan kursi roda, sensor, dashboard dan pejalan kaki"></a><div class="missing">Tambahkan screenshot keseluruhan simulator.<br><code>images/simulator.png</code></div><figcaption><b>Smart Campus V5.1</b><span>Visualisasi peta dan dashboard saat kedua node aktif.</span></figcaption></figure>
-    <figure class="shot"><a class="image-link" href="images/auto-brake.png" hidden><img data-src="images/auto-brake.png" alt="Kondisi auto brake pada simulator"></a><div class="missing">Tambahkan screenshot auto brake.<br><code>images/auto-brake.png</code></div><figcaption><b>Deteksi dan pengereman virtual</b><span>Indikator saat gerak tertahan dekat rintangan.</span></figcaption></figure>
-    <figure class="shot"><a class="image-link" href="images/gamepad.png" hidden><img data-src="images/gamepad.png" alt="Terminal controller menunjukkan informasi koneksi gamepad"></a><div class="missing">Tambahkan screenshot controller.<br><code>images/gamepad.png</code></div><figcaption><b>Input gamepad</b><span>Informasi perangkat pada terminal controller.</span></figcaption></figure>
-    <figure class="shot"><a class="image-link" href="images/lidar.png" hidden><img data-src="images/lidar.png" alt="Visual sinar LiDAR pada simulator"></a><div class="missing">Jika tersedia, tambahkan gambar LiDAR.<br><code>images/lidar.png</code></div><figcaption><b>Visual sensor LiDAR</b><span>Garis sinar virtual berhenti saat mencapai rintangan.</span></figcaption></figure>
+    <figure class="shot full"><a class="image-link" href="images/simulator.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/simulator.png" alt="Tampilan simulator Smart Campus dengan kursi roda, sensor, dashboard dan pejalan kaki"></a><div class="missing">Tambahkan screenshot keseluruhan simulator.<br><code>images/simulator.png</code></div><figcaption><b>Smart Campus V5.1</b><span>Visualisasi peta dan dashboard saat kedua node aktif.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/auto-brake.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/auto-brake.png" alt="Kondisi auto brake pada simulator"></a><div class="missing">Tambahkan screenshot auto brake.<br><code>images/auto-brake.png</code></div><figcaption><b>Deteksi dan pengereman virtual</b><span>Indikator saat gerak tertahan dekat rintangan.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/gamepad.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/gamepad.png" alt="Terminal controller menunjukkan informasi koneksi gamepad"></a><div class="missing">Tambahkan screenshot controller.<br><code>images/gamepad.png</code></div><figcaption><b>Input gamepad</b><span>Informasi perangkat pada terminal controller.</span></figcaption></figure>
+    <figure class="shot"><a class="image-link" href="images/lidar.png" hidden target="_blank" rel="noopener noreferrer"><img data-src="images/lidar.png" alt="Visual sinar LiDAR pada simulator"></a><div class="missing">Jika tersedia, tambahkan gambar LiDAR.<br><code>images/lidar.png</code></div><figcaption><b>Visual sensor LiDAR</b><span>Garis sinar virtual berhenti saat mencapai rintangan.</span></figcaption></figure>
   </div>
   <h3 style="margin-top:26px">Matriks pengujian fungsional</h3>
   <div class="table-wrap"><table><thead><tr><th>Skenario</th><th>Verifikasi yang diharapkan</th><th>Catatan hasil</th></tr></thead><tbody>
@@ -264,27 +351,96 @@ python smart_wheelchair\smart_wheelchair\wheelchair_simulator.py --self-test</co
 </section>
 <section id="sumber">
   <h2>Source code dan referensi</h2>
-  <div class="panel"><h3>Repository proyek</h3><p>Source code final berada pada repository <a href="https://github.com/arifa123430107-debug/wheelchair-sim">wheelchair-sim</a>, folder <code>smart_wheelchair/</code>. Versi awal unggahan V5.1 tercatat pada commit <code>b8feea1</code>.</p><ul><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_controller.py">Kode wheelchair_controller.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_simulator.py">Kode wheelchair_simulator.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/tree/main/smart_wheelchair">Metadata dan struktur package</a></li></ul></div>
-  <div class="panel"><h3>Referensi teknis</h3><ul class="references"><li><a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html">ROS 2 — Instalasi biner Windows, Lyrical Luth</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html">salinan dokumentasi</a>.</li><li><a href="https://github.com/ros2/ros2/releases">ROS 2 Releases — berkas instalasi resmi</a>.</li><li><a href="https://pixi.sh/latest/">Pixi — dokumentasi pengelola lingkungan</a>.</li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Docs — sumber publikasi GitHub Pages</a>.</li><li>Source code Smart Wheelchair V5.1 serta log dan screenshot pengujian proyek, 28–30 Desember 2026.</li></ul></div>
+  <div class="panel"><h3>Repository proyek</h3><p>Source code final berada pada repository <a href="https://github.com/arifa123430107-debug/wheelchair-sim" target="_blank" rel="noopener noreferrer">wheelchair-sim</a>, folder <code>smart_wheelchair/</code>. Versi awal unggahan V5.1 tercatat pada commit <code>b8feea1</code>.</p><ul><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_controller.py" target="_blank" rel="noopener noreferrer">Kode wheelchair_controller.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_simulator.py" target="_blank" rel="noopener noreferrer">Kode wheelchair_simulator.py</a></li><li><a href="https://github.com/arifa123430107-debug/wheelchair-sim/tree/main/smart_wheelchair" target="_blank" rel="noopener noreferrer">Metadata dan struktur package</a></li></ul></div>
+  <div class="panel"><h3>Referensi teknis</h3><ul class="references"><li><a href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Windows-Install-Binary.html" target="_blank" rel="noopener noreferrer">ROS 2 — Instalasi biner Windows, Lyrical Luth</a> · <a href="https://projects.localizethedocs.org/ros2-docs-l10n/en-us/lyrical/Get-Started/Installation/Windows-Install-Binary.html" target="_blank" rel="noopener noreferrer">salinan dokumentasi</a>.</li><li><a href="https://github.com/ros2/ros2/releases" target="_blank" rel="noopener noreferrer">ROS 2 Releases — berkas instalasi resmi</a>.</li><li><a href="https://pixi.sh/latest/" target="_blank" rel="noopener noreferrer">Pixi — dokumentasi pengelola lingkungan</a>.</li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Docs — sumber publikasi GitHub Pages</a>.</li><li>Source code Smart Wheelchair V5.1 serta log dan screenshot pengujian proyek, 28–30 Desember 2026.</li></ul></div>
 </section>
 <footer class="footer"><span>Smart Wheelchair Sim V5.1 · Proyek pembelajaran ROS 2</span><a href="#beranda">Kembali ke atas ↑</a></footer>
 </div></main>
 </div>
 <script>
 (function(){
+
+ const map=document.getElementById('campus-map');
+ if(map && map.getContext){
+   const ctx=map.getContext('2d');
+   const objects=[["wall",26,24,974,34],["wall",26,34,36,382],["wall",964,34,974,382],["wall",26,382,450,392],["wall",560,382,974,392],["wall",330,34,340,195],["wall",640,34,650,195],["wall",820,34,830,195],["wall",36,195,150,205],["wall",242,195,470,205],["wall",560,195,718,205],["wall",802,195,964,205],["desk",56,61,116,103],["desk",245,61,305,103],["desk",56,127,116,169],["desk",245,127,305,169],["shelf",358,60,420,175],["shelf",588,60,625,175],["desk",462,45,552,65],["cabinet",655,48,668,77],["stairs",830,34,964,195],["reception",54,319,192,362],["bench",790,326,945,356],["planter",60,263,83,286],["planter",929,264,952,287],["planter",42,426,166,474],["planter",259,426,383,474],["planter",42,555,166,592],["planter",259,555,383,592],["bench",173,434,247,451],["car",638,430,700,498],["car",810,430,867,498],["car",902,430,954,498]],people=[[425,255],[105,518],[920,530],[192,100],[505,458],[505,120]];
+   const cx=505,cy=335,maxRange=195,half=12;
+   const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+   const label=(text,x,y,color='#d0dce6',size=23)=>{ctx.font='600 '+size+'px "Segoe UI", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(text,x,y);};
+   rect(0,0,1000,620,'#132130');
+   rect(26,24,948,368,'#263b50');
+   rect(36,34,294,161,'#33495e');
+   rect(340,34,300,161,'#30475d');
+   rect(650,34,170,161,'#3b5167');
+   rect(36,205,928,96,'#2b4054');
+   rect(36,301,928,81,'#34485b');
+   rect(30,403,365,199,'#28544b');
+   rect(166,405,93,197,'#526359');
+   rect(30,474,365,81,'#526359');
+   rect(395,483,215,65,'#475465');
+   rect(450,392,110,216,'#475465');
+   rect(610,405,364,197,'#35495f');
+   ctx.strokeStyle='#7c8c9e';ctx.lineWidth=2;
+   [626,710,800,885].forEach((x,i)=>{let e=[710,800,885,971][i];ctx.strokeRect(x,420,e-x,87);});
+   rect(710,420,90,87,'#446781');
+   ctx.strokeStyle='#7194af';ctx.lineWidth=2;ctx.strokeRect(710,420,90,87);
+   let colors={wall:'#8798a9',desk:'#aa9173',shelf:'#bb9e79',cabinet:'#b4c1d0',stairs:'#4c6076',reception:'#b28a67',bench:'#7c97a7',planter:'#558476',car:'#879ab0'};
+   for(const [kind,x1,y1,x2,y2] of objects){
+     rect(x1,y1,x2-x1,y2-y1,colors[kind]||'#8096a7');
+     if(kind==='car'){rect(x1+7,y1+12,x2-x1-14,y2-y1-24,'#40596e');}
+     if(kind==='shelf'){ctx.strokeStyle='#6a584c';ctx.lineWidth=2;for(let y=y1+12;y<y2;y+=17){ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();}}
+     if(kind==='stairs'){ctx.strokeStyle='#8091a3';ctx.lineWidth=2;for(let y=y1+12;y<y2;y+=13){ctx.beginPath();ctx.moveTo(x1+8,y);ctx.lineTo(x2-8,y);ctx.stroke();}}
+   }
+   const boxes=objects.map(o=>o.slice(1)).concat(people.map(([x,y])=>[x-half,y-half,x+half,y+half]));
+   function hit(dx,dy,b){
+      let near=0,far=maxRange;
+      for(const [min,max,origin,dir] of [[b[0],b[2],cx,dx],[b[1],b[3],cy,dy]]){
+        if(Math.abs(dir)<1e-10){if(origin<min||origin>max)return Infinity;continue;}
+        let a=(min-origin)/dir,z=(max-origin)/dir;
+        if(a>z)[a,z]=[z,a];near=Math.max(near,a);far=Math.min(far,z);
+        if(near>far)return Infinity;
+      }
+      return near;
+   }
+   ctx.lineWidth=1.8;
+   for(let i=0;i<360;i+=5){
+     let angle=i*Math.PI/180,dx=Math.cos(angle),dy=Math.sin(angle);
+     let wall=Math.min(...boxes.map(b=>hit(dx,dy,b))),d=Math.min(wall,maxRange);
+     ctx.strokeStyle=i%15===0?'rgba(97,222,180,.57)':'rgba(97,222,180,.33)';
+     ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+dx*d,cy+dy*d);ctx.stroke();
+   }
+   label('KELAS',190,46,'#eef2f6',22);label('PERPUSTAKAAN',500,89,'#eef2f6',22);label('LIFT',738,57,'#eef2f6',22);
+   label('TANGGA',901,115,'#e0e5ec',20);label('KORIDOR',515,250,'#b0c5d7',24);
+   label('LOBBY',508,375,'#e0e5ec',22);label('TAMAN',210,518,'#e2f2e7',23);
+   label('P',755,465,'#e8f4ff',26);label('PARKIRAN',800,587,'#e0e5ec',23);
+   for(const [x,y] of people){
+     ctx.beginPath();ctx.arc(x,y,10,0,2*Math.PI);ctx.fillStyle='#b7a2db';ctx.fill();ctx.strokeStyle='#302748';ctx.lineWidth=2.5;ctx.stroke();
+   }
+   ctx.strokeStyle='#ffad58';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,26,0,2*Math.PI);ctx.stroke();
+   ctx.fillStyle='#ffad58';ctx.beginPath();ctx.arc(cx,cy,19,0,2*Math.PI);ctx.fill();
+   ctx.strokeStyle='#151e2c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy+9);ctx.lineTo(cx,cy-12);ctx.lineTo(cx-6,cy-5);ctx.moveTo(cx,cy-12);ctx.lineTo(cx+6,cy-5);ctx.stroke();
+   ctx.strokeStyle='#60778e';ctx.lineWidth=2;ctx.strokeRect(12,12,976,596);
+ }
+
  const menu=document.getElementById('menu'), sidebar=document.getElementById('sidebar');
- menu.addEventListener('click',()=>{const on=sidebar.classList.toggle('open');menu.setAttribute('aria-expanded',String(on));});
- const links=[...document.querySelectorAll('.nav-link')];
- for(const link of links)link.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('active',x===link));sidebar.classList.remove('open');menu.setAttribute('aria-expanded','false');});
+ const links=[...sidebar.querySelectorAll('.nav-link')], primary=[...document.querySelectorAll('.top-link')];
+ function setMenu(open,focus=false){sidebar.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));if(focus){if(open)document.getElementById('search').focus();else menu.focus();}}
+ menu.addEventListener('click',()=>setMenu(!sidebar.classList.contains('open'),true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open'))setMenu(false,true);});
+ document.addEventListener('click',e=>{if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!menu.contains(e.target))setMenu(false);});
+ for(const link of [...links,...primary])link.addEventListener('click',()=>{setMenu(false);});
  const search=document.getElementById('search'), noMatches=document.getElementById('search-empty');
  search.addEventListener('input',()=>{const query=search.value.trim().toLowerCase();let count=0;
  for(const link of links){const section=document.querySelector(link.getAttribute('href'));const matched=!query||link.textContent.toLowerCase().includes(query)||section.textContent.toLowerCase().includes(query);link.style.display=matched?'':'none';if(matched)count++;}
  noMatches.style.display=count?'none':'block';});
  const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
- function activeSection(){let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=152)active=section;}links.forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id));}
+ function activeSection(){let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=152)active=section;}[...links,...primary].forEach(a=>{const current=a.hash==='#'+active.id;a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
  window.addEventListener('scroll',activeSection,{passive:true});activeSection();
  document.querySelectorAll('.codeblock').forEach(block=>{const code=block.querySelector('code'),bar=block.querySelector('.codebar'),btn=document.createElement('button');btn.type='button';btn.className='copy';btn.textContent='Salin';btn.setAttribute('aria-label','Salin perintah');bar.appendChild(btn);
  btn.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(code.innerText);}else{const tmp=document.createElement('textarea');tmp.value=code.innerText;tmp.style.position='fixed';tmp.style.opacity='0';document.body.appendChild(tmp);tmp.select();if(!document.execCommand('copy'))throw Error('copy gagal');tmp.remove();}btn.textContent='Tersalin';}catch{btn.textContent='Gagal — salin manual';}setTimeout(()=>{btn.textContent='Salin';},1800);});});
+ const heroShot=document.getElementById('hero-screenshot'), photoLink=document.getElementById('map-photo');
+ const showHeroPhoto=()=>{if(!heroShot.naturalWidth)return;photoLink.hidden=false;document.getElementById('map-original').hidden=true;document.getElementById('map-caption').textContent='Tampilan simulator Smart Campus V5.1.';};
+ heroShot.addEventListener('load',showHeroPhoto,{once:true});heroShot.src=photoLink.getAttribute('href');if(heroShot.complete)showHeroPhoto();
  document.querySelectorAll('img[data-src]').forEach(img=>{const fig=img.closest('figure'),link=img.parentElement,missing=fig.querySelector('.missing');
  const show=()=>{link.hidden=false;missing.hidden=true;};img.addEventListener('load',show,{once:true});img.addEventListener('error',()=>{link.hidden=true;missing.hidden=false;},{once:true});img.src=img.dataset.src;if(img.complete&&img.naturalWidth>0)show();});
 })();
