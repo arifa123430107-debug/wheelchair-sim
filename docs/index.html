@@ -389,7 +389,136 @@ ros2 pkg create smart_wheelchair --build-type ament_python --dependencies rclpy 
         'wheelchair_simulator = smart_wheelchair.wheelchair_simulator:main',
     ],
 },</code></pre></div><p>Dependency <code>std_msgs</code> tidak perlu didaftarkan sekaligus dengan <code>&lt;depend&gt;</code> dan <code>&lt;exec_depend&gt;</code>; satu deklarasi generik sudah cukup apabila itu yang digunakan di manifest.</p></div>
-    <div class="step"><h3>Periksa struktur folder</h3><div class="codeblock"><div class="codebar">CMD</div><pre><code>tree C:\dev\ros2_ws\src\smart_wheelchair /F /A</code></pre></div><div class="codeblock"><div class="codebar">Struktur package V5.1</div><pre><code>smart_wheelchair/
+
+<div class="step">
+    <h3>Pembuatan Node Publisher</h3>
+
+    <p>Node <code>wheelchair_controller</code> berfungsi menerima input dari keyboard dan gamepad, mengolah perintah gerakan, serta mengirimkan data ke simulator melalui komunikasi ROS 2.</p>
+
+    <h4>Inisialisasi Publisher</h4>
+
+    <div class="codeblock">
+        <div class="codebar">wheelchair_controller.py</div>
+        <pre><code>class WheelchairController(Node):
+    def __init__(self):
+        super().__init__("wheelchair_controller")
+        self.publisher=self.create_publisher(Twist,"/cmd_vel",10)
+        self.level_publisher=self.create_publisher(UInt8,"/speed_level",1)
+        self.keyboard=Keyboard()
+        self.backend=choose_backend()</code></pre>
+    </div>
+
+    <p>Publisher menggunakan dua topic utama, yaitu <code>/cmd_vel</code> untuk mengirimkan perintah kecepatan linear dan angular, serta <code>/speed_level</code> untuk mengirimkan informasi level kecepatan.</p>
+
+    <h4>Pemrosesan Input Keyboard dan Gamepad</h4>
+
+    <div class="codeblock">
+        <div class="codebar">wheelchair_controller.py · cuplikan read_inputs()</div>
+        <pre><code>if self.mode=="GAMEPAD":
+    motion=self.gamepad_motion(keys,edges)
+    if motion is None: return
+    linear,angular=motion
+else:
+    linear=float(("W" in keys)-("S" in keys))
+    angular=float(("A" in keys)-("D" in keys))</code></pre>
+    </div>
+
+    <p>Sistem membedakan sumber masukan berdasarkan mode yang dipilih pengguna. Pada mode keyboard, tombol W, A, S, dan D diterjemahkan menjadi perintah gerakan. Pada mode gamepad, data gerakan diperoleh dari pembacaan perangkat analog.</p>
+
+    <h4>Publikasi Perintah Gerakan</h4>
+
+    <div class="codeblock">
+        <div class="codebar">wheelchair_controller.py</div>
+        <pre><code>def publish_command(self,linear,angular):
+    msg=Twist()
+    msg.linear.x=float(linear)
+    msg.angular.z=float(angular)
+    self.publisher.publish(msg)
+
+def publish_level(self):
+    msg=UInt8()
+    msg.data=self.speed_level
+    self.level_publisher.publish(msg)
+    self.last_level_sent=time.monotonic()</code></pre>
+    </div>
+
+    <p>Fungsi <code>publish_command()</code> mengirimkan perintah gerakan melalui pesan Twist, sedangkan <code>publish_level()</code> mengirimkan level kecepatan kepada simulator.</p>
+
+    <p>
+    Untuk melihat implementasi lengkap node publisher, termasuk pengolahan input keyboard dan gamepad,
+    <a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_controller.py" target="_blank" rel="noopener">
+        klik di sini.
+    </a>
+</p>
+    </p>
+</div>
+
+<div class="step">
+    <h3>Pembuatan Node Subscriber</h3>
+
+    <p>Node <code>wheelchair_simulator</code> berfungsi menerima perintah dari controller, memproses pergerakan kursi roda virtual, serta menampilkan hasilnya pada antarmuka Tkinter di lingkungan Smart Campus.</p>
+
+    <h4>Inisialisasi Subscriber</h4>
+
+    <div class="codeblock">
+        <div class="codebar">wheelchair_simulator.py</div>
+        <pre><code>self.subscription = self.create_subscription(
+    Twist, "/cmd_vel", self.command_callback, 1
+)
+
+self.level_subscription = self.create_subscription(
+    UInt8, "/speed_level", self.level_callback, 1
+)</code></pre>
+    </div>
+
+    <p>Subscriber menerima data gerakan dari topic <code>/cmd_vel</code> dan data level kecepatan dari topic <code>/speed_level</code>. Pesan yang diterima selanjutnya diproses melalui fungsi callback.</p>
+
+    <h4>Pemrosesan Perintah dari Publisher</h4>
+
+    <div class="codeblock">
+        <div class="codebar">wheelchair_simulator.py</div>
+        <pre><code>def level_callback(self, msg):
+    if 1 &lt;= msg.data &lt;= 5:
+        self.model.controller_level = int(msg.data)
+
+def command_callback(self, msg):
+    self.last_cmd = time.monotonic()
+    linear, angular = msg.linear.x, msg.angular.z
+    if self.reset_hold:
+        # Reset while a movement key is held must not instantly move.
+        if abs(linear) &lt;= 0.001 and abs(angular) &lt;= 0.001:
+            self.reset_hold = False
+        self.model.set_command(0.0, 0.0)
+    else:
+        self.model.set_command(linear, angular)</code></pre>
+    </div>
+
+    <p>Fungsi callback mengambil nilai kecepatan linear dan angular dari pesan yang diterima. Perintah tersebut diteruskan ke model simulasi untuk memperbarui pergerakan kursi roda virtual. Sistem juga mencegah gerakan langsung setelah reset apabila input belum kembali ke posisi netral.</p>
+
+    <h4>Visualisasi Output Simulator</h4>
+
+    <p>Fungsi tick memperbarui model simulasi dan visualisasi secara berkala. Hasil pergerakan kursi roda dan pejalan kaki ditampilkan melalui antarmuka Tkinter sebagai output device.</p>
+
+    <div class="codeblock">
+        <div class="codebar">wheelchair_simulator.py · cuplikan tick()</div>
+        <pre><code>self.model.advance(dt)
+
+# Cuplikan pembaruan visualisasi
+self.view.draw_pedestrians()
+self.view.draw_wheelchair()</code></pre>
+    </div>
+
+    <p>
+        <p>
+    Untuk melihat implementasi lengkap node subscriber, termasuk pemrosesan perintah dan visualisasi simulator,
+    <a href="https://github.com/arifa123430107-debug/wheelchair-sim/blob/main/smart_wheelchair/smart_wheelchair/wheelchair_simulator.py" target="_blank" rel="noopener">
+        klik di sini.
+    </a>
+</p>
+    </p>
+</div>
+    
+<div class="step"><h3>Periksa struktur folder</h3><div class="codeblock"><div class="codebar">CMD</div><pre><code>tree C:\dev\ros2_ws\src\smart_wheelchair /F /A</code></pre></div><div class="codeblock"><div class="codebar">Struktur package V5.1</div><pre><code>smart_wheelchair/
 |   package.xml
 |   setup.cfg
 |   setup.py
